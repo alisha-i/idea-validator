@@ -20,12 +20,14 @@ project on GitHub with many real commits and PRs reviewed by Musfirah, and give 
 | CI fix 1 | `.github/workflows/pr-checks.yml` | `trivy-action@0.28.0` tag no longer exists (removed after the March 2026 Trivy supply-chain incident) -> pinned `v0.36.0` |
 | CI fix 2 | 14 Python Dockerfiles, `services/ui/Dockerfile` | Trivy then correctly failed every image on a CRITICAL OS-package CVE in the old base image (perl, CVE-2026-8376) -> `apt-get upgrade` / `apk upgrade` in the final stage |
 | CI fix 3 | `services/gateway/requirements.txt` | Trivy found CRITICAL CVE-2026-102268 in PyJWT 2.10.1 (gateway) -> bumped to the fixed 2.14.0; checked HS256 encode/decode still works |
+| Kubernetes on minikube | `scripts/k8s.ps1`, `k8s/overlays/minikube/` | kind was not installed, minikube was -> PowerShell script: minikube + Calico + ingress + metrics-server, reuses the compose images tagged with the commit SHA, deploy, NetworkPolicy test, bad release + `rollout undo`, `kubectl top`. First run had a bug (secret not created because of PowerShell argument parsing -> CreateContainerConfigError); fixed with an argument array and a `secret` step |
 | Merge-conflict demo | `README.md` on `docs/readme-status-a` / `-b` | two branches edit the same lines; conflict resolved in the GitHub editor |
 
 ### What I did / changed myself
 - Created the Product Hunt developer token and put it only in my local `.env`; ran the collector (100 Product Hunt records -> snapshot now GitHub 4,305 + Hacker News 3,000 + Product Hunt 100).
 - Created the GitHub repo, ran the publish script, set up the ruleset (fixed it myself: it was Disabled with 0 approvals and no target), opened the PRs and resolved the merge conflict.
 - Musfirah reviewed and approved the PRs.
+- Ran the cluster myself: all pods running, NetworkPolicy test, rollout + rollback of a bad verdict image, `kubectl top` (cluster used ~4.2 GiB / 530m CPU).
 - _fill in: anything I changed in the AI's output_
 
 ### Why
