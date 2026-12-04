@@ -1,0 +1,176 @@
+# Local development only — the deployment target is Kubernetes (k8s/).
+# Usage:  cp .env.example .env  (fill secrets)  →  docker compose up --build
+x-py-env: &py-env
+  AGENTOPS_URL: http://agentops:8000
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-devpass}@postgres:5432/${POSTGRES_DB:-app}
+  REDIS_URL: redis://redis:6379/0
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token}
+  JWT_SECRET: ${JWT_SECRET:-dev-jwt-secret-change-me}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpass}
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./k8s/compose/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-app}"], interval: 3s, retries: 20 }
+    ports: ["5432:5432"]
+
+  redis:
+    image: redis:7.4-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20 }
+
+  migrate:
+    build: { context: ., dockerfile: services/gateway/Dockerfile }
+    command: ["alembic", "upgrade", "head"]
+    environment: *py-env
+    depends_on: { postgres: { condition: service_healthy } }
+
+  gateway:
+    build: { context: ., dockerfile: services/gateway/Dockerfile }
+    environment:
+      <<: *py-env
+      ORCHESTRATOR_URL: http://orchestrator:8000
+      SELF_URL: http://gateway:8000
+      CRITIC_URL: http://critic:8000
+      ANALYST_URL: http://analyst:8000
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    ports: ["8000:8000"]
+
+  orchestrator:
+    build: { context: ., dockerfile: services/orchestrator/Dockerfile }
+    environment:
+      <<: *py-env
+      VERDICT_URL: http://verdict:8000
+      SCORER_URL: http://scorer:8000
+      KB_URL: http://kb:8000
+      SCOUTS_URL: http://scouts:8000
+      ANALYST_URL: http://analyst:8000
+      IDEATION_URL: http://ideation:8000
+      VALIDATORS_URL: http://validators:8000
+      CRITIC_URL: http://critic:8000
+    depends_on: { redis: { condition: service_healthy } }
+
+  analyst:          # M7 — `docker compose exec analyst python -m src.main analyze` after loading the snapshot
+    build: { context: ., dockerfile: services/analyst/Dockerfile }
+    environment: &llm-env
+      KB_DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-devpass}@postgres:5432/kb
+      EMBEDDER: ${EMBEDDER:-bge}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      AGENTOPS_URL: http://agentops:8000
+    depends_on: [kb]
+
+  ideation:         # M8
+    build: { context: ., dockerfile: services/ideation/Dockerfile }
+    environment: *llm-env
+
+  validators:       # M9
+    build: { context: ., dockerfile: services/validators/Dockerfile }
+    environment:
+      <<: *llm-env
+      SCORER_URL: http://scorer:8000
+
+  critic:           # M12
+    build: { context: ., dockerfile: services/critic/Dockerfile }
+    environment: *llm-env
+
+  tools:            # M5 — the only service that talks to the internet
+    build: { context: ., dockerfile: services/tools/Dockerfile }
+    environment:
+      REDIS_URL: redis://redis:6379/1
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      REDDIT_CLIENT_ID: ${REDDIT_CLIENT_ID:-}
+      REDDIT_CLIENT_SECRET: ${REDDIT_CLIENT_SECRET:-}
+      PRODUCT_HUNT_TOKEN: ${PRODUCT_HUNT_TOKEN:-}
+    depends_on: { redis: { condition: service_healthy } }
+
+  kb:               # M6
+    build: { context: ., dockerfile: services/kb/Dockerfile, args: { WITH_MODELS: "${WITH_MODELS:-1}" } }
+    environment:
+      KB_DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-devpass}@postgres:5432/kb
+      REDIS_URL: redis://redis:6379/2
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token}
+      EMBEDDER: ${EMBEDDER:-bge}
+      RERANKER: ${RERANKER:-cross}
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+
+  scouts:           # M4 (on-demand); scheduled runs: `docker compose run --rm scouts python -m src.main --sources github`
+    build: { context: ., dockerfile: services/scouts/Dockerfile }
+    environment:
+      TOOLS_URL: http://tools:8000
+      KB_URL: http://kb:8000
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token}
+    depends_on: [tools, kb]
+
+  ingestion:        # M6i — `docker compose run --rm ingestion import /data/snapshot/raw.jsonl.gz`
+    build: { context: ., dockerfile: jobs/ingestion/Dockerfile, args: { WITH_MODELS: "${WITH_MODELS:-1}" } }
+    profiles: [jobs]
+    environment:
+      KB_DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-devpass}@postgres:5432/kb
+      EMBEDDER: ${EMBEDDER:-bge}
+    depends_on: { postgres: { condition: service_healthy } }
+
+  verdict:
+    build: { context: ., dockerfile: services/verdict/Dockerfile }
+
+  scorer:
+    build: { context: ., dockerfile: services/scorer/Dockerfile }
+    environment:
+      SCORER_MODE: ${SCORER_MODE:-heuristic}   # model = fine-tuned first (needs the model-server profile)
+      MODEL_URL: ${MODEL_URL:-}                # http://model-server:8080
+      HOSTED_BASE_URL: ${HOSTED_BASE_URL:-}
+      HOSTED_API_KEY: ${HOSTED_API_KEY:-}
+      HOSTED_MODEL: ${HOSTED_MODEL:-}
+
+  agentops:         # M13 — traces, run index, registry, metrics
+    build: { context: ., dockerfile: services/agentops/Dockerfile }
+    environment:
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-internal-token}
+    volumes: [traces:/data/traces]
+    ports: ["8090:8000"]
+
+  prometheus:       # M13 dashboard — docker compose --profile monitoring up -d   → http://localhost:9090
+    profiles: [monitoring]
+    image: prom/prometheus:v3.16.0
+    volumes: [./k8s/base/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    ports: ["9090:9090"]
+
+  grafana:          # → http://localhost:3000 (anonymous viewer), dashboard "Idea Validator — AgenticOps"
+    profiles: [monitoring]
+    image: grafana/grafana:13.2.4
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/dashboard-agenticops.json
+    volumes:
+      - ./k8s/base/monitoring/grafana-datasource.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
+      - ./k8s/base/monitoring/grafana-dashboards.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro
+      - ./k8s/base/monitoring/dashboard-agenticops.json:/var/lib/grafana/dashboards/dashboard-agenticops.json:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]
+
+  model-server:     # M10 fine-tuned GGUF on llama.cpp (CPU). Optional: needs models/scorer-q4_k_m.gguf
+    profiles: [model] #   docker compose --profile model up -d --build model-server
+    build: { context: models, dockerfile: ../services/model-server/Dockerfile }
+    ports: ["8081:8080"]
+
+  ui:
+    build: { context: services/ui }
+    environment:
+      API_URL: http://localhost:8000
+    ports: ["8080:8080"]
+    depends_on: [gateway]
+
+volumes:
+  pgdata:
+  traces:
