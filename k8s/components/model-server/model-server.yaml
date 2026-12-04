@@ -1,0 +1,42 @@
+# M10 fine-tuned scoring model (llama.cpp, CPU). Its own container, reached only by the scorer (FastAPI wrapper).
+apiVersion: v1
+kind: Service
+metadata: { name: model-server, labels: { app: model-server } }
+spec:
+  selector: { app: model-server }
+  ports: [{ port: 8080, targetPort: 8080, name: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: model-server, labels: { app: model-server, tier: model } }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: model-server } }
+  template:
+    metadata:
+      labels: { app: model-server, tier: model }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8080", prometheus.io/path: /metrics }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: model-server
+          image: localhost:5001/model-server:dev   # tag = commit SHA (Jenkins); weights are baked in from models/
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: LLAMA_ARG_THREADS, value: "2" }
+            - { name: LLAMA_ARG_ENDPOINT_METRICS, value: "1" }
+          # loading a ~1 GB GGUF takes a while on CPU — startupProbe gives it up to 3 minutes
+          startupProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 5, failureThreshold: 36 }
+          readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 10, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 20, failureThreshold: 3 }
+          resources:   # starting values for a 1.5B q4_k_m model; replace with `kubectl top` measurements (report)
+            requests: { cpu: 500m, memory: 1536Mi }
+            limits: { cpu: "2", memory: 2560Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }

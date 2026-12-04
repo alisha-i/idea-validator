@@ -1,0 +1,7 @@
+# Local kind cluster WITH the fine-tuned model:  kubectl apply -k k8s/overlays/local-model
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../local]
+components: [../../components/model-server]
+images:
+  - { name: localhost:5001/model-server, newTag: dev }

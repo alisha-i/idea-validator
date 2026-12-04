@@ -1,0 +1,11 @@
+# docker compose -f jenkins/docker-compose.jenkins.yml up -d --build   →  http://localhost:8080 (host network)
+services:
+  jenkins:
+    build: .
+    network_mode: host   # reaches the kind API server and localhost:5001 registry
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    user: root
+volumes:
+  jenkins_home:

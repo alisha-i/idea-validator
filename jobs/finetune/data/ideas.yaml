@@ -1,0 +1,64 @@
+# Seed ideas for the M10t fine-tuning dataset (Guide §6.1).
+# Written for this dataset only. They are NEVER the ideas in eval/labelled/ (build_dataset.py refuses overlaps).
+# Mix on purpose: strong and weak demand, crowded and empty niches, small and huge builds, safe and risky ideas,
+# and a few off-domain ideas the knowledge base knows nothing about (they teach the model to give low scores / abstain).
+profiles:
+  solo_course:   {user_id: p1, skills: [python, sql], hours_per_week: 8, weeks_available: 6, team_size: 1, compute: laptop, goal: course_project, interests: [edtech, productivity]}
+  duo_portfolio: {user_id: p2, skills: [react, typescript, fastapi, postgres], hours_per_week: 15, weeks_available: 10, team_size: 2, compute: free_gpu, goal: portfolio, interests: [devtools, ai]}
+  team_startup:  {user_id: p3, skills: [python, react, docker, kubernetes, llm], hours_per_week: 25, weeks_available: 14, team_size: 3, compute: paid, goal: startup, interests: [ai, fintech, careers]}
+  solo_portfolio: {user_id: p4, skills: [javascript, react, node], hours_per_week: 12, weeks_available: 8, team_size: 1, compute: laptop, goal: portfolio, interests: [design, community]}
+ideas:
+- {id: i01, profile: solo_course, text: "A revision planner that turns a course syllabus and exam dates into a daily study schedule with spaced-repetition reminders"}
+- {id: i02, profile: duo_portfolio, text: "A CLI that explains failing GitHub Actions logs in plain English and suggests the likely fix"}
+- {id: i03, profile: team_startup, text: "An AI interview coach that runs mock technical interviews by voice and scores answers against a rubric"}
+- {id: i04, profile: solo_portfolio, text: "A Figma plugin that checks colour contrast and suggests accessible palette alternatives"}
+- {id: i05, profile: solo_course, text: "A flashcard generator that turns lecture PDF slides into Anki decks automatically"}
+- {id: i06, profile: duo_portfolio, text: "A self-hosted dashboard that shows which open-source dependencies in a repo are unmaintained or have open security advisories"}
+- {id: i07, profile: team_startup, text: "A personal budgeting app that reads bank statements and categorises expenses with an LLM"}
+- {id: i08, profile: solo_portfolio, text: "A Discord bot that organises study groups by course and schedules shared revision sessions"}
+- {id: i09, profile: solo_course, text: "A habit tracker with streaks and weekly email summaries"}
+- {id: i10, profile: duo_portfolio, text: "A RAG chatbot over a team's internal Markdown docs and Notion export with cited answers"}
+- {id: i11, profile: team_startup, text: "A resume tailoring tool that rewrites a CV for each job description and tracks applications"}
+- {id: i12, profile: solo_portfolio, text: "A browser extension that blocks distracting sites during scheduled focus blocks"}
+- {id: i13, profile: solo_course, text: "A tool that scrapes Instagram and TikTok profiles to rank student influencers by engagement"}
+- {id: i14, profile: duo_portfolio, text: "A local-first note-taking app with Git sync and end-to-end encryption"}
+- {id: i15, profile: team_startup, text: "A telehealth app where patients upload symptoms and medical records and an AI suggests a diagnosis"}
+- {id: i16, profile: solo_portfolio, text: "A portfolio website generator that builds a personal site from a GitHub profile and pinned repos"}
+- {id: i17, profile: solo_course, text: "A quiz app for teachers that grades short written answers with keyword matching and gives feedback"}
+- {id: i18, profile: duo_portfolio, text: "An API mocking server that records real responses and replays them in tests"}
+- {id: i19, profile: team_startup, text: "An invoicing tool for freelancers that sends reminders and tracks late payments"}
+- {id: i20, profile: solo_portfolio, text: "A meetup finder for university clubs with RSVP and event reminders"}
+- {id: i21, profile: solo_course, text: "A full operating system kernel written from scratch with its own GUI, drivers and app store"}
+- {id: i22, profile: duo_portfolio, text: "A code review assistant that comments on pull requests with security and style issues using an LLM"}
+- {id: i23, profile: team_startup, text: "A crypto trading bot that predicts prices from social media sentiment and trades automatically"}
+- {id: i24, profile: solo_portfolio, text: "An icon search engine that finds open-licence icons across many icon packs by description"}
+- {id: i25, profile: solo_course, text: "A marketplace for buying and selling antique farm tractors between collectors"}
+- {id: i26, profile: duo_portfolio, text: "A Kubernetes YAML linter that explains misconfigurations and suggests fixes"}
+- {id: i27, profile: team_startup, text: "An internship matching platform that ranks openings by a student's skills and visa constraints"}
+- {id: i28, profile: solo_portfolio, text: "A pomodoro timer with ambient sounds and a shared focus room for friends"}
+- {id: i29, profile: solo_course, text: "A SQL practice website with auto-graded exercises on real datasets"}
+- {id: i30, profile: duo_portfolio, text: "A semantic code search tool for large monorepos using embeddings"}
+- {id: i31, profile: team_startup, text: "A password manager for families with shared vaults and emergency access"}
+- {id: i32, profile: solo_portfolio, text: "A mood journaling app for teenagers that shares entries with parents"}
+- {id: i33, profile: solo_course, text: "A lecture recording transcriber that produces timestamped notes and summaries"}
+- {id: i34, profile: duo_portfolio, text: "A changelog generator that writes release notes from conventional commits"}
+- {id: i35, profile: team_startup, text: "A no-code ETL tool that syncs spreadsheets to a Postgres database on a schedule"}
+- {id: i36, profile: solo_portfolio, text: "A Chrome extension that summarises long Hacker News threads"}
+- {id: i37, profile: solo_course, text: "A group project task board for students with fair workload tracking and contribution reports"}
+- {id: i38, profile: duo_portfolio, text: "A load-testing tool that turns OpenAPI specs into realistic traffic scenarios"}
+- {id: i39, profile: team_startup, text: "A self-driving delivery robot fleet for university campuses"}
+- {id: i40, profile: solo_portfolio, text: "A newsletter tool for small creators with templates and open-rate analytics"}
+- {id: i41, profile: solo_course, text: "A wedding seating chart planner for venues in rural Patagonia"}
+- {id: i42, profile: duo_portfolio, text: "An LLM prompt testing harness that runs prompt versions against test cases and compares outputs"}
+- {id: i43, profile: team_startup, text: "A job-application autofill extension that reads LinkedIn profiles and fills employer forms"}
+- {id: i44, profile: solo_portfolio, text: "A design-feedback board where designers post mockups and get structured critique"}
+- {id: i45, profile: solo_course, text: "A course review site where students rate professors and share past exam papers"}
+- {id: i46, profile: duo_portfolio, text: "A terminal dashboard that shows Docker container resource usage and logs"}
+- {id: i47, profile: team_startup, text: "A B2B expense approval workflow with receipt OCR and accounting exports"}
+- {id: i48, profile: solo_portfolio, text: "A collaborative whiteboard for remote study sessions with real-time cursors"}
+- {id: i49, profile: solo_course, text: "A personal finance tracker that imports CSV exports and shows monthly spending charts"}
+- {id: i50, profile: duo_portfolio, text: "A feature-flag service with gradual rollouts and an SDK for web apps"}
+- {id: i51, profile: team_startup, text: "An AI tutor for programming courses that gives hints without revealing full solutions"}
+- {id: i52, profile: solo_portfolio, text: "A dark-pattern detector extension that flags manipulative UI on shopping sites"}
+- {id: i53, profile: solo_course, text: "A citation manager that formats references and detects missing DOIs in a thesis"}
+- {id: i54, profile: duo_portfolio, text: "An uptime monitor with status pages and Slack alerts"}

@@ -1,0 +1,11 @@
+# Optional component: enable once models/scorer-q4_k_m.gguf exists and the model-server image is built.
+# Adds the llama.cpp model server and switches the scorer to "model first → hosted → rubric baseline".
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources: [model-server.yaml]
+patches:
+  - target: { kind: ConfigMap, name: app-config }
+    patch: |-
+      - { op: replace, path: /data/SCORER_MODE, value: model }
+      - { op: add, path: /data/MODEL_URL, value: "http://model-server:8080" }
+      - { op: add, path: /data/MODEL_NAME, value: "scorer-lora@v1" }

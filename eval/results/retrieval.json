@@ -1,0 +1,899 @@
+{
+  "cards": 5,
+  "queries": 24,
+  "judged_queries": 3,
+  "embedder": "hash-384@v1",
+  "reranker": "lexical-bm25@v1",
+  "summary": {
+    "keyword": {
+      "recall@5": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "p@5": 0.2
+    },
+    "vector": {
+      "recall@5": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "p@5": 0.2
+    },
+    "hybrid": {
+      "recall@5": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "p@5": 0.2
+    },
+    "hybrid_rerank": {
+      "recall@5": 1.0,
+      "mrr@10": 1.0,
+      "ndcg@10": 1.0,
+      "p@5": 0.2
+    }
+  },
+  "per_query": [
+    {
+      "id": "q01",
+      "query": "app that turns a course syllabus into a weekly study schedule",
+      "n_relevant": 1,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "syllabix",
+        "FocusRoom",
+        "How do you plan revision for six university courses at once?"
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "spaced repetition flashcards for learning",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "How do you plan revision for six university courses at once?",
+        "I built a budgeting app for students who share rent with roommates",
+        "standup-bot"
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "pomodoro timer to stay focused while working",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "FocusRoom",
+        "How do you plan revision for six university courses at once?",
+        "syllabix"
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "habit tracker with streaks",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "I built a budgeting app for students who share rent with roommates",
+        "syllabix",
+        "standup-bot"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "personal budget and expense tracking app",
+      "n_relevant": 1,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "I built a budgeting app for students who share rent with roommates",
+        "How do you plan revision for six university courses at once?",
+        "syllabix"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "build a resume or CV from a template",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "I built a budgeting app for students who share rent with roommates",
+        "FocusRoom",
+        "How do you plan revision for six university courses at once?"
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "prepare for coding interviews",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "I built a budgeting app for students who share rent with roommates",
+        "standup-bot",
+        "syllabix"
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "markdown note taking app with links between notes",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "standup-bot",
+        "syllabix",
+        "How do you plan revision for six university courses at once?"
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "self-hosted open source alternative to a paid SaaS",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "How do you plan revision for six university courses at once?",
+        "syllabix",
+        "FocusRoom"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "browser extension that blocks distracting websites",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "I built a budgeting app for students who share rent with roommates",
+        "syllabix",
+        "How do you plan revision for six university courses at once?"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "kanban board to manage tasks",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "I built a budgeting app for students who share rent with roommates",
+        "syllabix",
+        "standup-bot"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "track time spent on projects for freelancers",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "FocusRoom",
+        "How do you plan revision for six university courses at once?",
+        "syllabix"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "generate invoices for freelance clients",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "How do you plan revision for six university courses at once?",
+        "FocusRoom",
+        "standup-bot"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "team knowledge base or internal wiki",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "How do you plan revision for six university courses at once?",
+        "syllabix",
+        "standup-bot"
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "tool that writes standup notes from git commits",
+      "n_relevant": 1,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 0.2
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "standup-bot",
+        "How do you plan revision for six university courses at once?",
+        "syllabix"
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "command line tool for developers",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "standup-bot",
+        "syllabix",
+        "How do you plan revision for six university courses at once?"
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "learn a new language with daily practice",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "standup-bot",
+        "I built a budgeting app for students who share rent with roommates",
+        "syllabix"
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "quiz generator for teachers",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "FocusRoom",
+        "syllabix",
+        "standup-bot"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "password manager that keeps secrets safe",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "How do you plan revision for six university courses at once?",
+        "standup-bot",
+        "I built a budgeting app for students who share rent with roommates"
+      ]
+    },
+    {
+      "id": "q20",
+      "query": "meal planner and recipe organizer",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "syllabix",
+        "How do you plan revision for six university courses at once?",
+        "FocusRoom"
+      ]
+    },
+    {
+      "id": "q21",
+      "query": "users complaining that the app is slow",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "syllabix",
+        "How do you plan revision for six university courses at once?",
+        "I built a budgeting app for students who share rent with roommates"
+      ]
+    },
+    {
+      "id": "q22",
+      "query": "feature request for exporting data",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "standup-bot",
+        "syllabix",
+        "I built a budgeting app for students who share rent with roommates"
+      ]
+    },
+    {
+      "id": "q23",
+      "query": "dashboard to visualise personal data and analytics",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "FocusRoom",
+        "I built a budgeting app for students who share rent with roommates",
+        "How do you plan revision for six university courses at once?"
+      ]
+    },
+    {
+      "id": "q24",
+      "query": "rss feed reader to follow blogs",
+      "n_relevant": 0,
+      "keyword": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "vector": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0,
+        "p@5": 0.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "syllabix",
+        "standup-bot",
+        "How do you plan revision for six university courses at once?"
+      ]
+    }
+  ]
+}

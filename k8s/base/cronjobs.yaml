@@ -1,0 +1,198 @@
+# M4 scheduled scouting + M6i ingestion (Guide §9.1: CronJobs)
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: scout-hackernews, labels: { app: scouts } }
+spec:
+  schedule: "0 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: scouts, job: scout-hackernews } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: scout
+              image: localhost:5001/scouts:dev
+              command: ["python", "-m", "src.main"]
+              args: ["--sources", "hackernews", "--limit", "800"]
+              env:
+                - { name: TOOLS_URL, value: "http://tools:8000" }
+                - { name: KB_URL, value: "http://kb:8000" }
+                - name: INTERNAL_TOKEN
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+              resources:
+                requests: { cpu: 50m, memory: 96Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: scout-github, labels: { app: scouts } }
+spec:
+  schedule: "20 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: scouts, job: scout-github } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: scout
+              image: localhost:5001/scouts:dev
+              command: ["python", "-m", "src.main"]
+              args: ["--sources", "github", "--limit", "800"]
+              env:
+                - { name: TOOLS_URL, value: "http://tools:8000" }
+                - { name: KB_URL, value: "http://kb:8000" }
+                - name: INTERNAL_TOKEN
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+              resources:
+                requests: { cpu: 50m, memory: 96Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: scout-reddit, labels: { app: scouts } }
+spec:
+  schedule: "40 */6 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: scouts, job: scout-reddit } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: scout
+              image: localhost:5001/scouts:dev
+              command: ["python", "-m", "src.main"]
+              args: ["--sources", "reddit", "--limit", "800"]
+              env:
+                - { name: TOOLS_URL, value: "http://tools:8000" }
+                - { name: KB_URL, value: "http://kb:8000" }
+                - name: INTERNAL_TOKEN
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+              resources:
+                requests: { cpu: 50m, memory: 96Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: scout-producthunt, labels: { app: scouts } }
+spec:
+  schedule: "10 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: scouts, job: scout-producthunt } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: scout
+              image: localhost:5001/scouts:dev
+              command: ["python", "-m", "src.main"]
+              args: ["--sources", "producthunt", "--limit", "800"]
+              env:
+                - { name: TOOLS_URL, value: "http://tools:8000" }
+                - { name: KB_URL, value: "http://kb:8000" }
+                - name: INTERNAL_TOKEN
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+              resources:
+                requests: { cpu: 50m, memory: 96Mi }
+                limits: { cpu: 500m, memory: 256Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: ingestion, labels: { app: ingestion } }
+spec:
+  schedule: "50 */6 * * *"        # after the scouts: normalise → dedupe → chunk → embed → index
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: ingestion } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: ingestion
+              image: localhost:5001/ingestion:dev
+              args: ["pending"]
+              envFrom: [{ configMapRef: { name: app-config } }]
+              env:
+                - name: KB_DATABASE_URL
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: KB_DATABASE_URL } }
+              resources:
+                requests: { cpu: 200m, memory: 768Mi }
+                limits: { cpu: "1", memory: 1536Mi }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: analyst, labels: { app: analyst } }
+spec:
+  schedule: "55 */6 * * *"        # after ingestion: re-cluster niches, trends and gaps (M7)
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata: { labels: { app: analyst, job: analyst } }
+        spec:
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+          containers:
+            - name: analyst
+              image: localhost:5001/analyst:dev
+              command: ["python", "-m", "src.main", "analyze"]
+              envFrom: [{ configMapRef: { name: app-config } }]
+              env:
+                - name: KB_DATABASE_URL
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: KB_DATABASE_URL } }
+                - name: LLM_API_KEY
+                  valueFrom: { secretKeyRef: { name: app-secrets, key: LLM_API_KEY, optional: true } }
+              resources:
+                requests: { cpu: 100m, memory: 256Mi }
+                limits: { cpu: "1", memory: 768Mi }
+---
+# One-off: load the committed snapshot into the KB (run by deploy.sh on a fresh cluster)
+apiVersion: batch/v1
+kind: Job
+metadata: { name: kb-load-snapshot, labels: { app: ingestion } }
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata: { labels: { app: ingestion } }
+    spec:
+      restartPolicy: OnFailure
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      containers:
+        - name: load
+          image: localhost:5001/ingestion:dev
+          args: ["import", "/data/snapshot/raw.jsonl.gz"]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - name: KB_DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: KB_DATABASE_URL } }
+          resources:
+            requests: { cpu: 200m, memory: 768Mi }
+            limits: { cpu: "1", memory: 1536Mi }
