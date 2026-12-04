@@ -1,0 +1,170 @@
+# Guide §8.1 — runs on every pull request; every job is a REQUIRED status check on the protected main branch.
+name: pr-checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+permissions: { contents: read }
+
+jobs:
+  lint-types:
+    name: lint + type checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - name: PowerShell scripts are ASCII (Windows PowerShell 5.1 misreads UTF-8 without BOM)
+        run: "! grep -nP '[^\\x00-\\x7F]' scripts/*.ps1"
+      - run: mypy libs/contracts/contracts services/verdict/src libs/kbcore/kbcore services/tools/src libs/common/common jobs/finetune/finetune jobs/evaluation/evaluation
+      - run: python scripts/sync_configmap.py --check
+
+  unit-tests:
+    name: unit + behaviour tests (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { service: [verdict, gateway, orchestrator, scorer, tools, scouts, kb, analyst, ideation, validators, critic, agentops] }
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: kb_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 5s --health-retries 10
+    env:
+      TEST_KB_DSN: postgresql://app:app@localhost:5432/kb_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt -r services/${{ matrix.service }}/requirements.txt
+      - name: pytest
+        working-directory: services/${{ matrix.service }}
+        run: python -m pytest -q --cov=src --cov-report=term --junitxml=../../junit-${{ matrix.service }}.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: junit-${{ matrix.service }}
+          path: junit-${{ matrix.service }}.xml
+
+  ui-tests:
+    name: UI component tests + build
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: services/ui } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm, cache-dependency-path: services/ui/package-lock.json }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  kbcore-tests:
+    name: knowledge-base core (pgvector)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: kb_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 5s --health-retries 10
+    env:
+      TEST_KB_DSN: postgresql://app:app@localhost:5432/kb_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - working-directory: libs/kbcore
+        run: python -m pytest -q
+      - working-directory: libs/common
+        run: python -m pytest -q
+      - name: fine-tuning dataset rules (M10t)
+        working-directory: jobs/finetune
+        run: python -m pytest -q
+      - name: evaluation harness (M13)
+        working-directory: jobs/evaluation
+        run: pip install -q asyncpg==0.30.0 && python -m pytest -q
+
+  retrieval-gate:
+    name: retrieval quality gate
+    runs-on: ubuntu-latest
+    needs: [kbcore-tests]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: kb_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app" --health-interval 5s --health-retries 10
+    env:
+      TEST_KB_DSN: postgresql://app:app@localhost:5432/kb_test
+      EMBEDDER: hash        # deterministic in CI; the report also shows numbers with bge-small
+      RERANKER: lexical
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements-dev.txt
+      - name: 24 hand-written queries vs baseline (fails if quality drops)
+        run: python -m pytest -q eval/retrieval
+
+  manifests:
+    name: Kubernetes manifest validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install kustomize + kubeconform
+        run: |
+          curl -sSL https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.5.0/kustomize_v5.5.0_linux_amd64.tar.gz | tar xz
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz
+      - run: ./kustomize build k8s/overlays/local > rendered.yaml
+      - run: ./kubeconform -strict -summary -kubernetes-version 1.31.0 rendered.yaml
+      - name: overlay with the fine-tuned model server (M10)
+        run: ./kustomize build k8s/overlays/local-model > rendered-model.yaml && ./kubeconform -strict -summary -kubernetes-version 1.31.0 rendered-model.yaml
+
+  secret-scan:
+    name: secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+
+  docker:
+    name: docker build + image scan (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    needs: [unit-tests, ui-tests]
+    strategy:
+      fail-fast: false
+      matrix: { image: [gateway, orchestrator, verdict, scorer, tools, scouts, kb, analyst, ideation, validators, critic, agentops, ingestion, evaluation, ui] }
+    steps:
+      - uses: actions/checkout@v4
+      - name: build (tagged with the commit SHA)
+        run: |
+          if [ "${{ matrix.image }}" = "ui" ]; then
+            docker build -t ${{ matrix.image }}:${{ github.sha }} services/ui
+          elif [ "${{ matrix.image }}" = "ingestion" ]; then
+            docker build --build-arg WITH_MODELS=0 -f jobs/ingestion/Dockerfile -t ingestion:${{ github.sha }} .
+          elif [ "${{ matrix.image }}" = "evaluation" ]; then
+            docker build -f jobs/evaluation/Dockerfile -t evaluation:${{ github.sha }} .
+          elif [ "${{ matrix.image }}" = "kb" ]; then
+            docker build --build-arg WITH_MODELS=0 -f services/kb/Dockerfile -t kb:${{ github.sha }} .
+          else
+            docker build -f services/${{ matrix.image }}/Dockerfile -t ${{ matrix.image }}:${{ github.sha }} .
+          fi
+      - name: the app imports inside the image (catches path / packaging bugs unit tests can't see)
+        if: matrix.image != 'ui'
+        run: |
+          case "${{ matrix.image }}" in ingestion) mod="ingestion.__main__";; evaluation) mod="evaluation.__main__";; *) mod="src.main";; esac
+          docker run --rm --entrypoint python ${{ matrix.image }}:${{ github.sha }} -c "import $mod; print('import ok')"
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "${{ matrix.image }}:${{ github.sha }}"
+          exit-code: "1"
+          severity: CRITICAL
+          ignore-unfixed: true
