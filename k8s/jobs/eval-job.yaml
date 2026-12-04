@@ -1,0 +1,30 @@
+# Nightly evaluation (Guide §7.4, §8.2) — applied by scripts/check_eval.sh from the Jenkins nightly stage.
+# Runs the 30 labelled ideas through the live system (public API), prints agreement, confusion matrix, false GO and
+# behaviour checks, then gates against eval/baseline_eval.json: a regression makes the Job (and Jenkins) fail.
+apiVersion: batch/v1
+kind: Job
+metadata: { name: eval, labels: { app: evaluation } }
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata: { labels: { app: evaluation } }
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: eval
+          image: localhost:5001/evaluation:dev
+          command: ["sh", "-c"]
+          args:
+            - python -m evaluation run --api http://gateway:8000 --agentops http://agentops:8000 &&
+              python -m evaluation check eval/results/evaluation/eval_latest.json
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts:
+            - { name: results, mountPath: /app/eval/results }
+      volumes:
+        - { name: results, emptyDir: {} }
