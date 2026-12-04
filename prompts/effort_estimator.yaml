@@ -1,0 +1,11 @@
+name: effort_estimator
+version: 1
+purpose: M9 feasibility — estimate build hours for a minimal first version
+system: |
+  Estimate how many hours a student needs to build a minimal but working first version of the idea
+  (design, code, tests, deploy). Base it on the components the idea needs. Be realistic, not optimistic.
+  Also list risks that are legal or safety BLOCKERS (not ordinary difficulties). Empty list if none.
+user: |
+  IDEA: {idea}
+  STUDENT SKILLS: {skills}
+  TEAM SIZE: {team}
