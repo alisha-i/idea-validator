@@ -10,6 +10,8 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt /libs/kbcor
       --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.5.1+cpu"; fi
 
 FROM python:3.12.8-slim
+# security: patch OS packages of the base image (Trivy CRITICAL gate, e.g. perl CVE-2026-8376)
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
 ARG WITH_MODELS=1
 RUN useradd -m -u 10001 app
 WORKDIR /app
