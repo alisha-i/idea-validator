@@ -1,0 +1,20 @@
+# Test/lint tooling shared by CI and local development
+-e libs/contracts
+-e libs/common
+-e libs/kbcore
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+hypothesis==6.123.2
+httpx==0.28.1
+fakeredis==2.26.2
+aiosqlite==0.20.0
+ruff==0.8.6
+mypy==1.14.1
+types-PyYAML==6.0.12.20241230
+pyyaml==6.0.2
+pydantic==2.10.4
+prometheus-client==0.21.1
+redis==5.2.1
+fastapi==0.115.6
+numpy==2.2.1
