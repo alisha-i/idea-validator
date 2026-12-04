@@ -1,0 +1,104 @@
+# Hand-written retrieval queries (D §4 M6: "retrieval quality measured on at least 20 hand-written queries").
+#
+# Relevance is judged by hand-written rules, so the same set works on any snapshot of the corpus:
+#   a card is relevant if its name + summary + text contains at least `min_hits` of `terms` (default 2),
+#   OR any one of `strong` (an unambiguous phrase), and none of `exclude`.
+# Rules were written by reading real results and spot-checked by hand (see eval/retrieval/README.md).
+version: 1
+queries:
+  - id: q01
+    query: app that turns a course syllabus into a weekly study schedule
+    strong: [study planner, study schedule, revision planner, syllabus]
+    terms: [study, planner, schedule, exam, course, student, revision]
+  - id: q02
+    query: spaced repetition flashcards for learning
+    strong: [spaced repetition, flashcard, flashcards, anki]
+    terms: [cards, memorize, learning, review, srs]
+  - id: q03
+    query: pomodoro timer to stay focused while working
+    strong: [pomodoro]
+    terms: [focus, timer, productivity, break, session]
+  - id: q04
+    query: habit tracker with streaks
+    strong: [habit tracker, habit tracking, habits]
+    terms: [habit, streak, daily, routine, tracker]
+  - id: q05
+    query: personal budget and expense tracking app
+    strong: [expense tracker, budget tracker, budgeting, personal finance]
+    terms: [expense, expenses, budget, money, spending, finance]
+  - id: q06
+    query: build a resume or CV from a template
+    strong: [resume builder, cv builder, resume generator]
+    terms: [resume, cv, template, job, latex]
+  - id: q07
+    query: prepare for coding interviews
+    strong: [interview preparation, interview prep, leetcode, coding interview]
+    terms: [interview, questions, algorithms, practice, data structures]
+  - id: q08
+    query: markdown note taking app with links between notes
+    strong: [note taking, note-taking, obsidian, zettelkasten, markdown notes]
+    terms: [notes, markdown, knowledge, wiki, backlinks]
+  - id: q09
+    query: self-hosted open source alternative to a paid SaaS
+    strong: [self-hosted, self hosted, selfhosted, open-source alternative, open source alternative]
+    terms: [alternative, docker, privacy, host, open source]
+  - id: q10
+    query: browser extension that blocks distracting websites
+    strong: [chrome extension, browser extension, firefox extension, block websites, website blocker]
+    terms: [extension, browser, chrome, distraction, block]
+  - id: q11
+    query: kanban board to manage tasks
+    strong: [kanban, task manager, todo app, to-do]
+    terms: [tasks, board, project, todo, manage]
+  - id: q12
+    query: track time spent on projects for freelancers
+    strong: [time tracking, time tracker, timesheet]
+    terms: [time, tracking, freelancer, hours, invoice, projects]
+  - id: q13
+    query: generate invoices for freelance clients
+    strong: [invoice, invoicing, invoices]
+    terms: [freelance, clients, billing, payments, pdf]
+  - id: q14
+    query: team knowledge base or internal wiki
+    strong: [knowledge base, wiki, documentation platform]
+    terms: [knowledge, docs, documentation, team, search]
+  - id: q15
+    query: tool that writes standup notes from git commits
+    strong: [standup, changelog, commit messages, git log]
+    terms: [git, commits, developer, notes, summary]
+  - id: q16
+    query: command line tool for developers
+    strong: [cli, command-line, command line, terminal]
+    terms: [developer, developers, tool, shell, automation]
+  - id: q17
+    query: learn a new language with daily practice
+    strong: [language learning, vocabulary, duolingo]
+    terms: [language, learn, words, practice, daily]
+  - id: q18
+    query: quiz generator for teachers
+    strong: [quiz, quizzes, quiz generator]
+    terms: [teacher, teachers, questions, students, exam]
+  - id: q19
+    query: password manager that keeps secrets safe
+    strong: [password manager, passwords, vault]
+    terms: [password, security, encryption, secrets]
+  - id: q20
+    query: meal planner and recipe organizer
+    strong: [meal planner, meal planning, recipes, recipe]
+    terms: [meal, food, cooking, diet, grocery]
+  - id: q21
+    query: users complaining that the app is slow
+    strong: [is slow, too slow, performance issue, very slow]
+    terms: [slow, performance, lag, speed, loading]
+  - id: q22
+    query: feature request for exporting data
+    strong: [export to, export data, csv export, export]
+    terms: [export, csv, pdf, download, feature request]
+  - id: q23
+    query: dashboard to visualise personal data and analytics
+    strong: [dashboard, analytics, visualization, visualisation]
+    terms: [charts, data, metrics, insights, graphs]
+  - id: q24
+    query: rss feed reader to follow blogs
+    strong: [rss, feed reader, atom feed]
+    terms: [feeds, blogs, news, reader, subscribe]

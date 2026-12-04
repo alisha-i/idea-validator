@@ -1,0 +1,29 @@
+# M4 scouts — what each source collects on its schedule. All requests go through M5.
+hackernews:
+  # Algolia HN API (official): newest launches and questions, plus topic searches
+  tags: [show_hn, ask_hn]
+  pages_per_tag: 6          # 100 hits per page
+  queries: [study planner, flashcards, students, developer tool, productivity app, budgeting app, resume, side project,
+            open source alternative, chrome extension, ai tool, habit tracker, note taking, freelancers, small business]
+  pages_per_query: 2
+github:
+  # GitHub REST search (official). Repos = products; issues = complaints and feature requests (gap evidence)
+  repo_queries: ["study planner", "flashcards", "student", "productivity", "developer tools", "habit tracker",
+                 "budget tracker", "resume builder", "note taking", "self-hosted alternative", "chrome extension",
+                 "pomodoro", "expense tracker", "interview preparation", "knowledge base"]
+  repo_qualifier: "stars:>20 pushed:>2025-01-01"
+  repo_pages: 2
+  issue_queries: ["feature request", "is slow", "missing feature", "would be great if", "please add"]
+  issue_qualifier: "is:issue reactions:>3"
+  issue_pages: 2
+reddit:
+  # Reddit API (OAuth, app-only)
+  subreddits: [SideProject, startups, Entrepreneur, SaaS, indiehackers, productivity, GetStudying, webdev, college,
+               smallbusiness, InternetIsBeautiful, alphaandbetausers]
+  listing: new
+  limit: 100
+  pages: 2
+producthunt:
+  # Product Hunt GraphQL API v2 (token)
+  pages: 5
+  per_page: 20

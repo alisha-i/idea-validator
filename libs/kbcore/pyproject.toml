@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kbcore"
+version = "1.0.0"
+description = "Knowledge-base core: schema, normalisation, ingestion, hybrid search, stats, snapshots"
+requires-python = ">=3.11"
+dependencies = ["asyncpg==0.30.0", "pgvector==0.3.6", "pyyaml==6.0.2"]
+
+[project.optional-dependencies]
+models = ["sentence-transformers==3.3.1"]
+
+[tool.setuptools]
+packages = ["kbcore"]
+
+[tool.setuptools.package-data]
+kbcore = ["schema.sql"]

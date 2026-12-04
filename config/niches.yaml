@@ -1,0 +1,16 @@
+# Starting niche taxonomy used to tag cards at ingestion (filters in M6).
+# M7 refines niches by clustering and names them; this list only seeds the tags.
+niches:
+  edtech: [student, students, study, studying, course, courses, exam, exams, lecture, flashcard, flashcards, teacher, teachers, learning, learn, tutor, university, school, homework, quiz, syllabus, revision, education]
+  productivity: [todo, to-do, task, tasks, planner, planning, calendar, schedule, notes, note-taking, focus, habit, habits, reminder, reminders, time tracking, pomodoro, workflow]
+  devtools: [developer, developers, api, apis, cli, sdk, git, github, code, coding, debugging, testing, ci, deploy, deployment, kubernetes, docker, ide, linter, devops, open source, library, framework]
+  ai: [ai, llm, gpt, chatgpt, machine learning, ml, model, models, agent, agents, rag, embedding, embeddings, prompt, prompts, neural]
+  careers: [job, jobs, resume, cv, interview, interviews, hiring, internship, internships, recruiter, career, careers, portfolio, freelance, freelancers]
+  health: [health, fitness, workout, diet, meal, meals, sleep, mental health, meditation, therapy, doctor, medical, nutrition, wellness]
+  fintech: [finance, budget, budgeting, expense, expenses, invoice, invoices, payment, payments, bank, banking, crypto, investing, accounting, tax, taxes, money]
+  community: [community, communities, forum, social, events, event, meetup, club, clubs, chat, group, groups, discord]
+  ecommerce: [shop, store, ecommerce, e-commerce, seller, sellers, marketplace, inventory, shopify, product listing, dropshipping]
+  marketing: [marketing, seo, newsletter, email marketing, social media, ads, analytics, growth, landing page, content]
+  design: [design, designer, designers, figma, ui, ux, mockup, prototype, icons, fonts, color]
+  data: [data, database, databases, sql, spreadsheet, spreadsheets, dashboard, dashboards, analytics, etl, visualization, csv]
+  security: [security, privacy, password, passwords, encryption, vulnerability, auth, authentication, 2fa]
