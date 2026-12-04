@@ -1,0 +1,36 @@
+{
+  "note": "CI baseline: EMBEDDER=hash, RERANKER=lexical, snapshot data/snapshot/raw.jsonl.gz (2026-11-27 Day 3b: 7,305 records \u2014 GitHub 4,305 + Hacker News 3,000 \u2192 5,275 cards, 23 merged across platforms). Gate fails if any metric drops more than 0.02. Previous baseline (GitHub only, 2,423 cards): hybrid_rerank nDCG@10 0.859 / MRR@10 0.923.",
+  "cards": 5275,
+  "hybrid_rerank": {
+    "recall@5": 0.85,
+    "mrr@10": 0.897,
+    "ndcg@10": 0.825,
+    "p@5": 0.85
+  },
+  "all_modes": {
+    "keyword": {
+      "recall@5": 0.817,
+      "mrr@10": 0.903,
+      "ndcg@10": 0.811,
+      "p@5": 0.817
+    },
+    "vector": {
+      "recall@5": 0.8,
+      "mrr@10": 0.931,
+      "ndcg@10": 0.781,
+      "p@5": 0.8
+    },
+    "hybrid": {
+      "recall@5": 0.85,
+      "mrr@10": 0.958,
+      "ndcg@10": 0.827,
+      "p@5": 0.85
+    },
+    "hybrid_rerank": {
+      "recall@5": 0.85,
+      "mrr@10": 0.897,
+      "ndcg@10": 0.825,
+      "p@5": 0.85
+    }
+  }
+}
