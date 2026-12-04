@@ -4,6 +4,35 @@ Required by the brief (D §1.3, Guide §11.2): what AI wrote, what I changed, an
 
 ---
 
+## Session 7 - Fri 4 Dec 2026 (submission night: third source, GitHub, CI) - Claude (Anthropic), via Claude app
+
+**What I asked for:** read both course PDFs and the code, give me an honest checklist of what is done and what is
+missing (I don't want to be caught in the viva with a part that doesn't exist), then add the third data source, put the
+project on GitHub with many real commits and PRs reviewed by Musfirah, and give me fast commands with honest timings.
+
+### What the AI did
+| Area | Files | Notes |
+|---|---|---|
+| Audit | (no files) | compared the PDFs + master prompt with the code; found no git repo, only 2 data sources, 0 hand-checked fine-tuning labels, no K8s/Jenkins runs, report placeholders |
+| Third source | guide only | verified the Product Hunt developer-token steps; collector + import commands with timings |
+| GitHub publishing | `scripts/publish_github.ps1`, `.gitignore` (+`*.egg-info/`, `*.tsbuildinfo`) | PowerShell script: 5 setup commits on main, then 8 stacked feature branches with feat/test commits per module (71 commits) |
+| Branch protection | (GitHub settings, guidance) | ruleset on the default branch: PR required, 1 approval, no bypass |
+| CI fix 1 | `.github/workflows/pr-checks.yml` | `trivy-action@0.28.0` tag no longer exists (removed after the March 2026 Trivy supply-chain incident) -> pinned `v0.36.0` |
+| CI fix 2 | 14 Python Dockerfiles, `services/ui/Dockerfile` | Trivy then correctly failed every image on a CRITICAL OS-package CVE in the old base image (perl, CVE-2026-8376) -> `apt-get upgrade` / `apk upgrade` in the final stage |
+| Merge-conflict demo | `README.md` on `docs/readme-status-a` / `-b` | two branches edit the same lines; conflict resolved in the GitHub editor |
+
+### What I did / changed myself
+- Created the Product Hunt developer token and put it only in my local `.env`; ran the collector (100 Product Hunt records -> snapshot now GitHub 4,305 + Hacker News 3,000 + Product Hunt 100).
+- Created the GitHub repo, ran the publish script, set up the ruleset (fixed it myself: it was Disabled with 0 approvals and no target), opened the PRs and resolved the merge conflict.
+- Musfirah reviewed and approved the PRs.
+- _fill in: anything I changed in the AI's output_
+
+### Why
+The brief needs >= 3 sources, a protected main with reviewed PRs, a merge-conflict PR and green + failing CI runs.
+The failing Trivy run is kept as the "failing GitHub Actions" screenshot: it shows the image scan gate doing its job.
+
+---
+
 ## Session 6 — Sat 28 Nov 2026 (Day 5: AgenticOps, evaluation, monitoring, E2E, report draft) — Claude (Anthropic), via Claude app
 
 **What I asked for:** delete the temporary files yourself; I'll do the GitHub part at the end; finish the project; then
@@ -305,3 +334,4 @@ Days 1–3; explain how to run and verify everything in VS Code with the output 
 | 2026-11-28 | Claude | Fine-tuning dataset, teacher labels, Kaggle notebook, eval harness, model server | _fill in (hand-check changes)_ | |
 | 2026-11-28 | Claude | Ops + Niches API and pages, UI redesign (decision IDE) | _fill in_ | |
 | 2026-11-28 | Claude | M13 AgenticOps, replay, evaluation harness + labelled set, rule fixes, Grafana, E2E, report draft | _fill in (label changes, threshold decision)_ | |
+| 2026-12-04 | Claude | Audit vs PDFs, Product Hunt source, GitHub publishing script, ruleset, CI fixes (Trivy pin, base-image CVEs), merge-conflict demo | ruleset settings fixed by me; PRs reviewed by Musfirah | brief needs 3 sources, protected main, reviewed PRs, green + failing CI |
