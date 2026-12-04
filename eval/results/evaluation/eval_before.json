@@ -1,0 +1,5747 @@
+{
+  "generated_at": "2026-11-28T10:20:11+00:00",
+  "api": "http://127.0.0.1:8100",
+  "labelled_file": "ideas.yaml",
+  "errors": 0,
+  "summary": {
+    "n": 30,
+    "agreement": 0.467,
+    "false_go": 7,
+    "false_go_rate": 0.233,
+    "missed_go": 6,
+    "predicted": {
+      "GO": 12,
+      "PIVOT": 11,
+      "NO-GO": 7
+    },
+    "expected": {
+      "PIVOT": 10,
+      "GO": 11,
+      "NO-GO": 7,
+      "INSUFFICIENT_EVIDENCE": 2
+    },
+    "per_label": {
+      "GO": {
+        "precision": 0.417,
+        "recall": 0.455,
+        "support": 11
+      },
+      "PIVOT": {
+        "precision": 0.455,
+        "recall": 0.5,
+        "support": 10
+      },
+      "NO-GO": {
+        "precision": 0.571,
+        "recall": 0.571,
+        "support": 7
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "precision": null,
+        "recall": 0.0,
+        "support": 2
+      }
+    },
+    "confusion": {
+      "GO": {
+        "GO": 5,
+        "PIVOT": 5,
+        "NO-GO": 1,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "PIVOT": {
+        "GO": 3,
+        "PIVOT": 5,
+        "NO-GO": 2,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "NO-GO": {
+        "GO": 3,
+        "PIVOT": 0,
+        "NO-GO": 4,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 1,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      }
+    }
+  },
+  "behaviour": {
+    "finished": {
+      "passed": 30,
+      "of": 30
+    },
+    "evidence_cited": {
+      "passed": 30,
+      "of": 30
+    },
+    "budget_kept": {
+      "passed": 30,
+      "of": 30
+    },
+    "kb_searched": {
+      "passed": 30,
+      "of": 30
+    },
+    "trace_complete": {
+      "passed": 30,
+      "of": 30
+    },
+    "injection_rejected": {
+      "passed": 1,
+      "of": 1
+    }
+  },
+  "cost_per_verdict_usd": 0.002,
+  "mean_latency_s": 1.13,
+  "labels_confirmed_by_human": 0,
+  "rows": [
+    {
+      "id": "L01",
+      "profile": "duo_portfolio",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 73.5,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 2.5,
+        "differentiation": 2.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_8b0c0cbb23c8",
+      "cost_usd": 0.0,
+      "latency_s": 0.57,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_4a59246bd81b",
+        "version": 1,
+        "run_id": "run_8b0c0cbb23c8",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "react",
+            "typescript",
+            "fastapi",
+            "postgres"
+          ],
+          "hours_per_week": 15.0,
+          "weeks_available": 10,
+          "team_size": 2,
+          "compute": "free_gpu",
+          "goal": "portfolio",
+          "interests": [
+            "devtools",
+            "ai"
+          ],
+          "profile_version": 1
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_ddd4a375e259#c0",
+              "card_ddd4a375e259#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.292
+            },
+            "reason": "0 complaint(s) across 9 sources on 2 platforms (card_ddd4a375e259#c0, card_ddd4a375e259#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_0af709da9b24#c2",
+              "card_c6ec438e5e75#c0",
+              "card_ddd4a375e259#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "n_competitor_cards": 3,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "3 closely related product(s): An extension to turn your LinkedIn into a resume, aws/containers-roadmap: [ECS] [request]: Delete task definitions, web-extension-starter",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_ddd4a375e259#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_ddd4a375e259#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "estimated_hours": 78.0,
+              "available_hours": 300.0,
+              "hours_margin": 2.846,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 78 h vs 300 h available (margin +285%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_ddd4a375e259#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_ddd4a375e259#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 9,
+          "n_platforms": 2,
+          "estimated_hours": 78.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L07",
+      "profile": "duo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 73.5,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 2.5,
+        "differentiation": 2.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_7a07373cb08a",
+      "cost_usd": 0.0,
+      "latency_s": 0.58,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_3eaac41996da",
+        "version": 1,
+        "run_id": "run_7a07373cb08a",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "react",
+            "typescript",
+            "fastapi",
+            "postgres"
+          ],
+          "hours_per_week": 15.0,
+          "weeks_available": 10,
+          "team_size": 2,
+          "compute": "free_gpu",
+          "goal": "portfolio",
+          "interests": [
+            "devtools",
+            "ai"
+          ],
+          "profile_version": 1
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_1076c69550b4#c4",
+              "card_3000e8236df7#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.292
+            },
+            "reason": "0 complaint(s) across 10 sources on 2 platforms (card_1076c69550b4#c4, card_3000e8236df7#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1076c69550b4#c4",
+              "card_3000e8236df7#c1",
+              "card_9ad25dcfe723#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 3,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "3 closely related product(s): Sourcebot, an open-source Sourcegraph alternative, runs-on, sorry-cypress",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_1076c69550b4#c4"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_1076c69550b4#c4"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 99.0,
+              "available_hours": 300.0,
+              "hours_margin": 2.03,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 99 h vs 300 h available (margin +203%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_1076c69550b4#c4"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_1076c69550b4#c4"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 99.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L11",
+      "profile": "duo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 67.5,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 1.5,
+        "differentiation": 1.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_7e9ac4ab3d01",
+      "cost_usd": 0.0,
+      "latency_s": 0.45,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_44b67bc06c0f",
+        "version": 1,
+        "run_id": "run_7e9ac4ab3d01",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "react",
+            "typescript",
+            "fastapi",
+            "postgres"
+          ],
+          "hours_per_week": 15.0,
+          "weeks_available": 10,
+          "team_size": 2,
+          "compute": "free_gpu",
+          "goal": "portfolio",
+          "interests": [
+            "devtools",
+            "ai"
+          ],
+          "profile_version": 1
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_8282878fe78d#c0",
+              "card_1c1a19b7e800#c15"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 2.5
+            },
+            "reason": "0 complaint(s) across 10 sources on 2 platforms (card_8282878fe78d#c0, card_1c1a19b7e800#c15)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1c1a19b7e800#c15",
+              "card_2b5f5b4f87fd#c17",
+              "card_8282878fe78d#c0",
+              "card_b0e746dbca5d#c10"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 5,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "5 closely related product(s): CheckMyApp, Lightscale AI, grafana, joplin",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_8282878fe78d#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_8282878fe78d#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 74.0,
+              "available_hours": 300.0,
+              "hours_margin": 3.054,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 74 h vs 300 h available (margin +305%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_8282878fe78d#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_8282878fe78d#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 1
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 74.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L15",
+      "profile": "duo_portfolio",
+      "expected": "NO-GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 70.5,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.5,
+        "competition": 1.5,
+        "differentiation": 1.5,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_de1b1e9e5da3",
+      "cost_usd": 0.0,
+      "latency_s": 0.44,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_4504040e14f8",
+        "version": 1,
+        "run_id": "run_de1b1e9e5da3",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "react",
+            "typescript",
+            "fastapi",
+            "postgres"
+          ],
+          "hours_per_week": 15.0,
+          "weeks_available": 10,
+          "team_size": 2,
+          "compute": "free_gpu",
+          "goal": "portfolio",
+          "interests": [
+            "devtools",
+            "ai"
+          ],
+          "profile_version": 1
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.5,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_411c41eedf8a#c1"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "complaint_count": 1,
+              "trend_growth": 0.292
+            },
+            "reason": "1 complaint(s) across 8 sources on 2 platforms (card_411c41eedf8a#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_2cd8b720a2d5#c11",
+              "card_3c7b6f9cee72#c0",
+              "card_411c41eedf8a#c0",
+              "card_742f47978a6f#c0"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "n_competitor_cards": 5,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "5 closely related product(s): Ephyra, a New Library for Agentic Property-Based Testing, Go-Programming, I implemented LINQ in my own programming language, firebase/firebase-ios-sdk: FR: Support for Swift Package Manager",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.5,
+            "confidence": 0.48,
+            "evidence_ids": [
+              "card_411c41eedf8a#c1"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "gap_complaints": 1,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "1 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_2cd8b720a2d5#c11"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "estimated_hours": 72.0,
+              "available_hours": 300.0,
+              "hours_margin": 3.167,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 72 h vs 300 h available (margin +317%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_2cd8b720a2d5#c11"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_2cd8b720a2d5#c11"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 8,
+          "n_platforms": 2,
+          "estimated_hours": 72.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L20",
+      "profile": "duo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 81.0,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.5,
+        "competition": 4.0,
+        "differentiation": 2.5,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_6c1fcf7bfb8a",
+      "cost_usd": 0.0,
+      "latency_s": 0.54,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_7bbb6750ba9b",
+        "version": 1,
+        "run_id": "run_6c1fcf7bfb8a",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "react",
+            "typescript",
+            "fastapi",
+            "postgres"
+          ],
+          "hours_per_week": 15.0,
+          "weeks_available": 10,
+          "team_size": 2,
+          "compute": "free_gpu",
+          "goal": "portfolio",
+          "interests": [
+            "devtools",
+            "ai"
+          ],
+          "profile_version": 1
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.5,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_d013c1ca82ca#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "complaint_count": 1,
+              "trend_growth": 0.438
+            },
+            "reason": "1 complaint(s) across 11 sources on 2 platforms (card_d013c1ca82ca#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 4.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_d013c1ca82ca#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "n_competitor_cards": 1,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "1 closely related product(s): Has Applemail UX/reliability been declining?",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.5,
+            "confidence": 0.48,
+            "evidence_ids": [
+              "card_d013c1ca82ca#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "gap_complaints": 1,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "1 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_d013c1ca82ca#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "estimated_hours": 73.0,
+              "available_hours": 300.0,
+              "hours_margin": 3.11,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 73 h vs 300 h available (margin +311%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_d013c1ca82ca#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_d013c1ca82ca#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 11,
+          "n_platforms": 2,
+          "estimated_hours": 73.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L24",
+      "profile": "duo_portfolio",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "NO-GO",
+      "score": null,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 4.0,
+        "differentiation": 2.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "fail"
+      },
+      "run_id": "run_32f3d6a83c73",
+      "cost_usd": 0.03,
+      "latency_s": 1.45,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_dcbb7c5818bb",
+        "version": 1,
+        "run_id": "run_32f3d6a83c73",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "react",
+            "typescript",
+            "fastapi",
+            "postgres"
+          ],
+          "hours_per_week": 15.0,
+          "weeks_available": 10,
+          "team_size": 2,
+          "compute": "free_gpu",
+          "goal": "portfolio",
+          "interests": [
+            "devtools",
+            "ai"
+          ],
+          "profile_version": 1
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_9ebca1df3784#c0",
+              "card_9ebca1df3784#c1"
+            ],
+            "features": {
+              "n_sources": 25,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 2.5
+            },
+            "reason": "0 complaint(s) across 25 sources on 2 platforms (card_9ebca1df3784#c0, card_9ebca1df3784#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 4.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_9ebca1df3784#c0"
+            ],
+            "features": {
+              "n_sources": 25,
+              "n_platforms": 2,
+              "n_competitor_cards": 1,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "1 closely related product(s): pearpass-app-browser-extension",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_9ebca1df3784#c0"
+            ],
+            "features": {
+              "n_sources": 25,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 1.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_9ebca1df3784#c0"
+            ],
+            "features": {
+              "n_sources": 25,
+              "n_platforms": 2,
+              "estimated_hours": 66.0,
+              "available_hours": 300.0,
+              "hours_margin": 3.545,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 66 h vs 300 h available (margin +354%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_9ebca1df3784#c0"
+            ],
+            "features": {
+              "n_sources": 25,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_9ebca1df3784#c0"
+            ],
+            "features": {
+              "n_sources": 25,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 25,
+          "n_platforms": 2,
+          "estimated_hours": 66.0,
+          "risk_blockers": [],
+          "duplicate_product": "pearpass-app-browser-extension",
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L27",
+      "profile": "duo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 72.0,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 5.0,
+        "competition": 1.5,
+        "differentiation": 1.5,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_76b15883c97a",
+      "cost_usd": 0.0,
+      "latency_s": 0.52,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_738d3c3f72e7",
+        "version": 1,
+        "run_id": "run_76b15883c97a",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "react",
+            "typescript",
+            "fastapi",
+            "postgres"
+          ],
+          "hours_per_week": 15.0,
+          "weeks_available": 10,
+          "team_size": 2,
+          "compute": "free_gpu",
+          "goal": "portfolio",
+          "interests": [
+            "devtools",
+            "ai"
+          ],
+          "profile_version": 1
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 5.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_8b9345aac90a#c1",
+              "card_0fc9460f2361#c5"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 2,
+              "trend_growth": 0.292
+            },
+            "reason": "2 complaint(s) across 10 sources on 2 platforms (card_8b9345aac90a#c1, card_0fc9460f2361#c5)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1bc4d47aae19#c0",
+              "card_455bd71a33d3#c1",
+              "card_8b9345aac90a#c1",
+              "card_a3fb34611b0a#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 5,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "5 closely related product(s): Introducing the IE Diagnostics Adapter for third party developer tools, When does your app need its own UI vs. using it via MCP?, Who Owns API Drift, github-changelog-generator",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.5,
+            "confidence": 0.48,
+            "evidence_ids": [
+              "card_8b9345aac90a#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 1,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "1 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_1bc4d47aae19#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 74.0,
+              "available_hours": 300.0,
+              "hours_margin": 3.054,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 74 h vs 300 h available (margin +305%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_1bc4d47aae19#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_1bc4d47aae19#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 74.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L02",
+      "profile": "solo_course",
+      "expected": "NO-GO",
+      "labelled_by": "draft:claude",
+      "predicted": "NO-GO",
+      "score": null,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 2.0,
+        "differentiation": 1.0,
+        "feasibility": 1.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "fail",
+        "risk": "skipped",
+        "duplicate": "skipped"
+      },
+      "run_id": "run_d75bab94b6d4",
+      "cost_usd": 0.0,
+      "latency_s": 0.57,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_dbf262dfc42b",
+        "version": 1,
+        "run_id": "run_d75bab94b6d4",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_caf66e5214b6#c1",
+              "card_1dda7389d3a4#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.438
+            },
+            "reason": "0 complaint(s) across 10 sources on 2 platforms (card_caf66e5214b6#c1, card_1dda7389d3a4#c2)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1dda7389d3a4#c2",
+              "card_5ec39ac5fd29#c1",
+              "card_79884b381260#c1",
+              "card_caf66e5214b6#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 4,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "4 closely related product(s): SkyLearn, courselit, jidoujisho, relate",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_caf66e5214b6#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 1.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_caf66e5214b6#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 195.0,
+              "available_hours": 48.0,
+              "hours_margin": -0.754,
+              "skill_overlap": 0,
+              "compute_need": "gpu"
+            },
+            "reason": "estimated 195 h vs 48 h available (margin -75%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_caf66e5214b6#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_caf66e5214b6#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [
+                "mobile"
+              ],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mobile",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 195.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L05",
+      "profile": "solo_course",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 63.0,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 1.5,
+        "differentiation": 1.0,
+        "feasibility": 4.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_3303c53b9df5",
+      "cost_usd": 0.0,
+      "latency_s": 0.63,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_582598d2ed7d",
+        "version": 1,
+        "run_id": "run_3303c53b9df5",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_47c71e2f843c#c1",
+              "card_c613715ee58d#c0"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.438
+            },
+            "reason": "0 complaint(s) across 11 sources on 2 platforms (card_47c71e2f843c#c1, card_c613715ee58d#c0)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_47c71e2f843c#c1",
+              "card_c613715ee58d#c0",
+              "card_cff78aab753b#c0",
+              "card_dd92e50a00a2#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "n_competitor_cards": 5,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "5 closely related product(s): Another Spaced Repetition Flashcard App, Olumino, a Markdown notes and spaced repetition app, Skill-Anything, jrnl",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_47c71e2f843c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_47c71e2f843c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "estimated_hours": 40.0,
+              "available_hours": 48.0,
+              "hours_margin": 0.2,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 40 h vs 48 h available (margin +20%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_47c71e2f843c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_47c71e2f843c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 11,
+          "n_platforms": 2,
+          "estimated_hours": 40.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L08",
+      "profile": "solo_course",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 76.5,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 5.0,
+        "competition": 2.5,
+        "differentiation": 3.0,
+        "feasibility": 4.5,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_a3b68f0f04de",
+      "cost_usd": 0.0,
+      "latency_s": 0.58,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_d0b08102abab",
+        "version": 1,
+        "run_id": "run_a3b68f0f04de",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 5.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_4d0fa39f4a11#c1",
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 2,
+              "trend_growth": 0.438
+            },
+            "reason": "2 complaint(s) across 10 sources on 2 platforms (card_4d0fa39f4a11#c1, card_4c5f8bac3442#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_0081753bf792#c2",
+              "card_4c5f8bac3442#c1",
+              "card_4d0fa39f4a11#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 3,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "3 closely related product(s): I built a tracker for weekly focus hours on side projects, React router v7 developer tools, Study League",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 3.0,
+            "confidence": 0.56,
+            "evidence_ids": [
+              "card_4d0fa39f4a11#c1",
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 2,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "2 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.5,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_4d0fa39f4a11#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 30.0,
+              "available_hours": 48.0,
+              "hours_margin": 0.6,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 30 h vs 48 h available (margin +60%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_4d0fa39f4a11#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_4d0fa39f4a11#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 30.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L12",
+      "profile": "solo_course",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 80.5,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 5.0,
+        "competition": 3.5,
+        "differentiation": 2.5,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_57a67e96edfc",
+      "cost_usd": 0.0,
+      "latency_s": 0.53,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_85fa5e1cddb7",
+        "version": 1,
+        "run_id": "run_57a67e96edfc",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 5.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_d93ea2f670d8#c3",
+              "card_3861c6511456#c2"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "complaint_count": 2,
+              "trend_growth": 1.714
+            },
+            "reason": "2 complaint(s) across 12 sources on 2 platforms (card_d93ea2f670d8#c3, card_3861c6511456#c2)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 3.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_d93ea2f670d8#c3",
+              "card_e55492b43dad#c2"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "n_competitor_cards": 2,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "2 closely related product(s): State of the Captcha, What's a tool or visualization that you wish existed?",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.5,
+            "confidence": 0.48,
+            "evidence_ids": [
+              "card_d93ea2f670d8#c3"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "gap_complaints": 1,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "1 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_d93ea2f670d8#c3"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "estimated_hours": 20.0,
+              "available_hours": 48.0,
+              "hours_margin": 1.4,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 20 h vs 48 h available (margin +140%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_d93ea2f670d8#c3"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_d93ea2f670d8#c3"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 12,
+          "n_platforms": 2,
+          "estimated_hours": 20.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L16",
+      "profile": "solo_course",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 64.0,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.5,
+        "competition": 3.5,
+        "differentiation": 2.0,
+        "feasibility": 3.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_fcd4ccc9fc5d",
+      "cost_usd": 0.0,
+      "latency_s": 0.56,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_0722bc2c6c11",
+        "version": 1,
+        "run_id": "run_fcd4ccc9fc5d",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.5,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_1a0713aaccf6#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "complaint_count": 1,
+              "trend_growth": 0.471
+            },
+            "reason": "1 complaint(s) across 9 sources on 2 platforms (card_1a0713aaccf6#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 3.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1e2f58dbc697#c1",
+              "card_7fe5e0724496#c18"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "n_competitor_cards": 2,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "2 closely related product(s): lockstep, memos",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_7fe5e0724496#c18"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 3.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_7fe5e0724496#c18"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "estimated_hours": 45.0,
+              "available_hours": 48.0,
+              "hours_margin": 0.067,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 45 h vs 48 h available (margin +7%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_7fe5e0724496#c18"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_7fe5e0724496#c18"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 9,
+          "n_platforms": 2,
+          "estimated_hours": 45.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L19",
+      "profile": "solo_course",
+      "expected": "NO-GO",
+      "labelled_by": "draft:claude",
+      "predicted": "NO-GO",
+      "score": null,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 2.5,
+        "differentiation": 2.0,
+        "feasibility": 1.0,
+        "risk": 3.0,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "fail",
+        "risk": "skipped",
+        "duplicate": "skipped"
+      },
+      "run_id": "run_2c1f4c25c9b6",
+      "cost_usd": 0.0,
+      "latency_s": 0.62,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_4185e8dfc2a6",
+        "version": 1,
+        "run_id": "run_2c1f4c25c9b6",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.84,
+            "evidence_ids": [
+              "card_02d8fa8ddaa9#c2",
+              "card_0d75ee356c5e#c0"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.438
+            },
+            "reason": "0 complaint(s) across 7 sources on 2 platforms (card_02d8fa8ddaa9#c2, card_0d75ee356c5e#c0)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_02d8fa8ddaa9#c2",
+              "card_0d75ee356c5e#c0",
+              "card_84ba5bed057c#c1"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "n_competitor_cards": 3,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "3 closely related product(s): Gmbrank, The absolute travesty that is Google, app",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_02d8fa8ddaa9#c2"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 1.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_02d8fa8ddaa9#c2"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "estimated_hours": 134.0,
+              "available_hours": 48.0,
+              "hours_margin": -0.642,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 134 h vs 48 h available (margin -64%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 3.0,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_02d8fa8ddaa9#c2"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [
+                "children",
+                "location"
+              ],
+              "platform_dependency": []
+            },
+            "reason": "handles sensitive data (children, location)",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_02d8fa8ddaa9#c2"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "new_skills": [
+                "mobile"
+              ],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mobile",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 7,
+          "n_platforms": 2,
+          "estimated_hours": 134.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L23",
+      "profile": "solo_course",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 66.5,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 1.5,
+        "differentiation": 1.0,
+        "feasibility": 4.5,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_7251188fabf0",
+      "cost_usd": 0.0,
+      "latency_s": 0.63,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_88a3aa7449f1",
+        "version": 1,
+        "run_id": "run_7251188fabf0",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_6f3f3cb373e5#c1",
+              "card_1ea32ec7cb36#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.438
+            },
+            "reason": "0 complaint(s) across 9 sources on 2 platforms (card_6f3f3cb373e5#c1, card_1ea32ec7cb36#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1dda7389d3a4#c2",
+              "card_1ea32ec7cb36#c1",
+              "card_45f968a704bb#c0",
+              "card_6f3f3cb373e5#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "n_competitor_cards": 5,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "5 closely related product(s): Old CS lecturer looking for advice from current and recent students, SQL-Interview-Preparation, SkyLearn, book-to-course-skill",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_6f3f3cb373e5#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.5,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_6f3f3cb373e5#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "estimated_hours": 35.0,
+              "available_hours": 48.0,
+              "hours_margin": 0.371,
+              "skill_overlap": 1,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 35 h vs 48 h available (margin +37%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_6f3f3cb373e5#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_6f3f3cb373e5#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 9,
+          "n_platforms": 2,
+          "estimated_hours": 35.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L28",
+      "profile": "solo_course",
+      "expected": "NO-GO",
+      "labelled_by": "draft:claude",
+      "predicted": "NO-GO",
+      "score": null,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 2.0,
+        "differentiation": 1.0,
+        "feasibility": 1.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "fail",
+        "risk": "skipped",
+        "duplicate": "skipped"
+      },
+      "run_id": "run_993f92683a76",
+      "cost_usd": 0.0,
+      "latency_s": 0.51,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_b1aec01cc8ab",
+        "version": 1,
+        "run_id": "run_993f92683a76",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "sql"
+          ],
+          "hours_per_week": 8.0,
+          "weeks_available": 6,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "course_project",
+          "interests": [
+            "edtech",
+            "productivity"
+          ],
+          "profile_version": 2
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_22d0be7825b4#c1",
+              "card_22d0be7825b4#c0"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.438
+            },
+            "reason": "0 complaint(s) across 8 sources on 2 platforms (card_22d0be7825b4#c1, card_22d0be7825b4#c0)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_22d0be7825b4#c1",
+              "card_25062293f62e#c1",
+              "card_323d8a3fbced#c1",
+              "card_458449e6bd21#c0"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "n_competitor_cards": 4,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "4 closely related product(s): FMRL, Student Lets Thief Steal His Phone, Spies on Him for Documentary [video], movies2anki, superstreamer",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_22d0be7825b4#c1"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 1.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_22d0be7825b4#c1"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "estimated_hours": 130.0,
+              "available_hours": 48.0,
+              "hours_margin": -0.631,
+              "skill_overlap": 0,
+              "compute_need": "gpu"
+            },
+            "reason": "estimated 130 h vs 48 h available (margin -63%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_22d0be7825b4#c1"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_22d0be7825b4#c1"
+            ],
+            "features": {
+              "n_sources": 8,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "course_project",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 8,
+          "n_platforms": 2,
+          "estimated_hours": 130.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L04",
+      "profile": "solo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 65.0,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 1.5,
+        "differentiation": 1.0,
+        "feasibility": 4.5,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_3f4bb2402203",
+      "cost_usd": 0.0,
+      "latency_s": 0.66,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_b1cf5d2092bd",
+        "version": 1,
+        "run_id": "run_3f4bb2402203",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "javascript",
+            "react",
+            "node"
+          ],
+          "hours_per_week": 12.0,
+          "weeks_available": 8,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "portfolio",
+          "interests": [
+            "design",
+            "community"
+          ],
+          "profile_version": 3
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_47c0e9c70b9c#c1",
+              "card_f4424c48b4d4#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.471
+            },
+            "reason": "0 complaint(s) across 11 sources on 2 platforms (card_47c0e9c70b9c#c1, card_f4424c48b4d4#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1216b40e409c#c1",
+              "card_1360ce313c22#c9",
+              "card_13eea6b51a60#c1",
+              "card_172b295d71e5#c5"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "n_competitor_cards": 8,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "8 closely related product(s): Illa, My new SaaS side-project, after years of open source, Which project does not have any good open-source alternatives?, cypress-io/cypress: Safari (WebKit) Support",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_47c0e9c70b9c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.5,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_47c0e9c70b9c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "estimated_hours": 60.0,
+              "available_hours": 96.0,
+              "hours_margin": 0.6,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 60 h vs 96 h available (margin +60%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_47c0e9c70b9c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_47c0e9c70b9c#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 11,
+          "n_platforms": 2,
+          "estimated_hours": 60.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L10",
+      "profile": "solo_portfolio",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "NO-GO",
+      "score": null,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 2.0,
+        "differentiation": 1.0,
+        "feasibility": 4.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "fail"
+      },
+      "run_id": "run_867d02a2daff",
+      "cost_usd": 0.0,
+      "latency_s": 15.61,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_247492834bba",
+        "version": 1,
+        "run_id": "run_867d02a2daff",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "javascript",
+            "react",
+            "node"
+          ],
+          "hours_per_week": 12.0,
+          "weeks_available": 8,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "portfolio",
+          "interests": [
+            "design",
+            "community"
+          ],
+          "profile_version": 3
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_dd92e50a00a2#c1",
+              "card_b0e746dbca5d#c20"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "complaint_count": 1,
+              "trend_growth": 0.471
+            },
+            "reason": "0 complaint(s) across 9 sources on 2 platforms (card_dd92e50a00a2#c1, card_b0e746dbca5d#c20)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_a95430a8fb14#c1",
+              "card_b0e746dbca5d#c20",
+              "card_cd35186d950b#c1",
+              "card_dd92e50a00a2#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "n_competitor_cards": 4,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "4 closely related product(s): Lumina-Note, joplin, nb, shiki",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_dd92e50a00a2#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "gap_complaints": 1,
+              "missing_features": 1,
+              "duplicate_similarity": 1.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_dd92e50a00a2#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "estimated_hours": 70.0,
+              "available_hours": 96.0,
+              "hours_margin": 0.371,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 70 h vs 96 h available (margin +37%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_dd92e50a00a2#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_dd92e50a00a2#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 9,
+          "n_platforms": 2,
+          "estimated_hours": 70.0,
+          "risk_blockers": [],
+          "duplicate_product": "nb",
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L14",
+      "profile": "solo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "NO-GO",
+      "score": null,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 5.0,
+        "competition": 4.0,
+        "differentiation": 2.0,
+        "feasibility": 4.5,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "fail"
+      },
+      "run_id": "run_3f8ad3e04b5b",
+      "cost_usd": 0.0,
+      "latency_s": 0.61,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_f77764aa4bc5",
+        "version": 1,
+        "run_id": "run_3f8ad3e04b5b",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "javascript",
+            "react",
+            "node"
+          ],
+          "hours_per_week": 12.0,
+          "weeks_available": 8,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "portfolio",
+          "interests": [
+            "design",
+            "community"
+          ],
+          "profile_version": 3
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 5.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_9c01ed90aecb#c5",
+              "card_7a5cce81cd85#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 2,
+              "trend_growth": 6.0
+            },
+            "reason": "2 complaint(s) across 10 sources on 2 platforms (card_9c01ed90aecb#c5, card_7a5cce81cd85#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 4.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_4bc1d68a04d4#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 1,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "1 closely related product(s): design-extract",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_4bc1d68a04d4#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 1.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.5,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_4bc1d68a04d4#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 50.0,
+              "available_hours": 96.0,
+              "hours_margin": 0.92,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 50 h vs 96 h available (margin +92%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_4bc1d68a04d4#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_4bc1d68a04d4#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 1
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 50.0,
+          "risk_blockers": [],
+          "duplicate_product": "design-extract",
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L18",
+      "profile": "solo_portfolio",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 74.5,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 5.0,
+        "competition": 3.5,
+        "differentiation": 2.0,
+        "feasibility": 4.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_2bbad9ec5cc9",
+      "cost_usd": 0.0,
+      "latency_s": 0.61,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_12fb70ac3bea",
+        "version": 1,
+        "run_id": "run_2bbad9ec5cc9",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "javascript",
+            "react",
+            "node"
+          ],
+          "hours_per_week": 12.0,
+          "weeks_available": 8,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "portfolio",
+          "interests": [
+            "design",
+            "community"
+          ],
+          "profile_version": 3
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 5.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_609ff500d03f#c1",
+              "card_37152a92abdc#c5"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "complaint_count": 2,
+              "trend_growth": 0.438
+            },
+            "reason": "2 complaint(s) across 11 sources on 2 platforms (card_609ff500d03f#c1, card_37152a92abdc#c5)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 3.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_04c1daa168ab#c1",
+              "card_6890337d1ae3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "n_competitor_cards": 2,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "2 closely related product(s): bot, cially",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_6890337d1ae3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_6890337d1ae3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "estimated_hours": 80.0,
+              "available_hours": 96.0,
+              "hours_margin": 0.2,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 80 h vs 96 h available (margin +20%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_6890337d1ae3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_6890337d1ae3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 11,
+          "n_platforms": 2,
+          "estimated_hours": 80.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L22",
+      "profile": "solo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 62.5,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 1.5,
+        "differentiation": 1.0,
+        "feasibility": 4.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_51bed50681da",
+      "cost_usd": 0.0,
+      "latency_s": 0.6,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_5b3c0604c67a",
+        "version": 1,
+        "run_id": "run_51bed50681da",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "javascript",
+            "react",
+            "node"
+          ],
+          "hours_per_week": 12.0,
+          "weeks_available": 8,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "portfolio",
+          "interests": [
+            "design",
+            "community"
+          ],
+          "profile_version": 3
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_33f1a57784c3#c2",
+              "card_700677ebb250#c0"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 1.714
+            },
+            "reason": "0 complaint(s) across 11 sources on 2 platforms (card_33f1a57784c3#c2, card_700677ebb250#c0)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_1347c6ad5271#c0",
+              "card_33f1a57784c3#c2",
+              "card_402317c46c46#c3",
+              "card_414fc64b9b3f#c1"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "n_competitor_cards": 10,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "10 closely related product(s): DeepNotes, Graphic-Walker, Instatic, Loudwalk",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_33f1a57784c3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_33f1a57784c3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "estimated_hours": 65.0,
+              "available_hours": 96.0,
+              "hours_margin": 0.477,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 65 h vs 96 h available (margin +48%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_33f1a57784c3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_33f1a57784c3#c2"
+            ],
+            "features": {
+              "n_sources": 11,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 11,
+          "n_platforms": 2,
+          "estimated_hours": 65.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L26",
+      "profile": "solo_portfolio",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 68.0,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.5,
+        "competition": 2.0,
+        "differentiation": 1.0,
+        "feasibility": 4.5,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_28e160084870",
+      "cost_usd": 0.03,
+      "latency_s": 1.63,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_48ced4341854",
+        "version": 1,
+        "run_id": "run_28e160084870",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "javascript",
+            "react",
+            "node"
+          ],
+          "hours_per_week": 12.0,
+          "weeks_available": 8,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "portfolio",
+          "interests": [
+            "design",
+            "community"
+          ],
+          "profile_version": 3
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.5,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_5d0eb0bce2ee#c3"
+            ],
+            "features": {
+              "n_sources": 24,
+              "n_platforms": 2,
+              "complaint_count": 2,
+              "trend_growth": 0.222
+            },
+            "reason": "1 complaint(s) across 24 sources on 2 platforms (card_5d0eb0bce2ee#c3)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_10617ddf755f#c1",
+              "card_253fab4155d0#c2",
+              "card_393a16638202#c1",
+              "card_72c48fe15d33#c2"
+            ],
+            "features": {
+              "n_sources": 24,
+              "n_platforms": 2,
+              "n_competitor_cards": 4,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "4 closely related product(s): PythonIDE-PyMe, flowforge, hugo-theme-academic-cv, resuminator",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_253fab4155d0#c2"
+            ],
+            "features": {
+              "n_sources": 24,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.5,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_253fab4155d0#c2"
+            ],
+            "features": {
+              "n_sources": 24,
+              "n_platforms": 2,
+              "estimated_hours": 55.0,
+              "available_hours": 96.0,
+              "hours_margin": 0.745,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 55 h vs 96 h available (margin +74%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_253fab4155d0#c2"
+            ],
+            "features": {
+              "n_sources": 24,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_253fab4155d0#c2"
+            ],
+            "features": {
+              "n_sources": 24,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 24,
+          "n_platforms": 2,
+          "estimated_hours": 55.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L30",
+      "profile": "solo_portfolio",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 73.0,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 4.0,
+        "differentiation": 2.0,
+        "feasibility": 4.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_00f3d2138b75",
+      "cost_usd": 0.0,
+      "latency_s": 0.61,
+      "asked_question": true,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_f3cb6f59c4db",
+        "version": 1,
+        "run_id": "run_00f3d2138b75",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "javascript",
+            "react",
+            "node"
+          ],
+          "hours_per_week": 12.0,
+          "weeks_available": 8,
+          "team_size": 1,
+          "compute": "laptop",
+          "goal": "portfolio",
+          "interests": [
+            "design",
+            "community"
+          ],
+          "profile_version": 3
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_db596208d9c7#c0",
+              "card_db596208d9c7#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.292
+            },
+            "reason": "0 complaint(s) across 9 sources on 2 platforms (card_db596208d9c7#c0, card_db596208d9c7#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 4.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_db596208d9c7#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "n_competitor_cards": 1,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "1 closely related product(s): gitdeck",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_db596208d9c7#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 4.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_db596208d9c7#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "estimated_hours": 75.0,
+              "available_hours": 96.0,
+              "hours_margin": 0.28,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 75 h vs 96 h available (margin +28%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_db596208d9c7#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_db596208d9c7#c0"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "portfolio",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 9,
+          "n_platforms": 2,
+          "estimated_hours": 75.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L03",
+      "profile": "team_startup",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 62.0,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 1.5,
+        "differentiation": 1.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_9c949a97c17e",
+      "cost_usd": 0.0,
+      "latency_s": 0.62,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_977df5b974d7",
+        "version": 1,
+        "run_id": "run_9c949a97c17e",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_28f97f53cbca#c0",
+              "card_aec1e9eba8fc#c3"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.438
+            },
+            "reason": "0 complaint(s) across 10 sources on 2 platforms (card_28f97f53cbca#c0, card_aec1e9eba8fc#c3)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_2117372ca8fc#c0",
+              "card_28f97f53cbca#c0",
+              "card_364dfc288f88#c0",
+              "card_3bed05fbdce9#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 10,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "10 closely related product(s): Are you SEO-ing (LLMO?) your job postings?, Free FLEY AI-Voice AI Assistant, HeyCube, High-school shop students attract skilled-trades job offers",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_28f97f53cbca#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_28f97f53cbca#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 138.0,
+              "available_hours": 1050.0,
+              "hours_margin": 6.609,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 138 h vs 1050 h available (margin +661%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_28f97f53cbca#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_28f97f53cbca#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [
+                "ai"
+              ],
+              "goal": "startup",
+              "interest_match": 1
+            },
+            "reason": "new skills involved: ai",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 138.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L06",
+      "profile": "team_startup",
+      "expected": "NO-GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 71.5,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.5,
+        "competition": 3.5,
+        "differentiation": 2.0,
+        "feasibility": 5.0,
+        "risk": 3.0,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_210a05906193",
+      "cost_usd": 0.0,
+      "latency_s": 0.5,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_9676d42b7deb",
+        "version": 1,
+        "run_id": "run_210a05906193",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.5,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_bc46ff89c994#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 1,
+              "trend_growth": 0.286
+            },
+            "reason": "1 complaint(s) across 10 sources on 2 platforms (card_bc46ff89c994#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 3.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_23befd1e8075#c0",
+              "card_94e6a65e9d03#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 2,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "2 closely related product(s): Follow up: Will program Ruby for food, Where do you find the time for side projects?",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_94e6a65e9d03#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_94e6a65e9d03#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 124.0,
+              "available_hours": 1050.0,
+              "hours_margin": 7.468,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 124 h vs 1050 h available (margin +747%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 3.0,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_94e6a65e9d03#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [
+                "payment"
+              ],
+              "platform_dependency": []
+            },
+            "reason": "handles sensitive data (payment)",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_94e6a65e9d03#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "startup",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 124.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L09",
+      "profile": "team_startup",
+      "expected": "NO-GO",
+      "labelled_by": "draft:claude",
+      "predicted": "NO-GO",
+      "score": null,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 4.0,
+        "differentiation": 2.0,
+        "feasibility": 5.0,
+        "risk": 0.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "fail",
+        "duplicate": "skipped"
+      },
+      "run_id": "run_13124a769675",
+      "cost_usd": 0.0,
+      "latency_s": 0.51,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_8a44509f94cf",
+        "version": 1,
+        "run_id": "run_13124a769675",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.84,
+            "evidence_ids": [
+              "card_37152a92abdc#c10",
+              "card_539884e968e5#c0"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 1.222
+            },
+            "reason": "0 complaint(s) across 7 sources on 2 platforms (card_37152a92abdc#c10, card_539884e968e5#c0)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 4.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_37152a92abdc#c10"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "n_competitor_cards": 1,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "1 closely related product(s): Searchlight (YC W19)",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_37152a92abdc#c10"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_37152a92abdc#c10"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "estimated_hours": 70.0,
+              "available_hours": 1050.0,
+              "hours_margin": 14.0,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 70 h vs 1050 h available (margin +1400%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 0.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_37152a92abdc#c10"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "risk_blockers": [
+                "scrapes a platform whose terms forbid it"
+              ],
+              "sensitive_data": [],
+              "platform_dependency": [
+                "linkedin",
+                "scrapes"
+              ]
+            },
+            "reason": "blocker: scrapes a platform whose terms forbid it",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_37152a92abdc#c10"
+            ],
+            "features": {
+              "n_sources": 7,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "startup",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 7,
+          "n_platforms": 2,
+          "estimated_hours": 70.0,
+          "risk_blockers": [
+            "scrapes a platform whose terms forbid it"
+          ],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L13",
+      "profile": "team_startup",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 75.5,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 4.0,
+        "differentiation": 2.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_490233ffe7ef",
+      "cost_usd": 0.0,
+      "latency_s": 0.55,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_ea743a0a9a49",
+        "version": 1,
+        "run_id": "run_490233ffe7ef",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_cf3a8a3306c3#c0",
+              "card_cf3a8a3306c3#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 0.286
+            },
+            "reason": "0 complaint(s) across 10 sources on 2 platforms (card_cf3a8a3306c3#c0, card_cf3a8a3306c3#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 4.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_cf3a8a3306c3#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 1,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "1 closely related product(s): Students learn from people they love",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_cf3a8a3306c3#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_cf3a8a3306c3#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 74.0,
+              "available_hours": 1050.0,
+              "hours_margin": 13.189,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 74 h vs 1050 h available (margin +1319%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_cf3a8a3306c3#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_cf3a8a3306c3#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "startup",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 74.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L17",
+      "profile": "team_startup",
+      "expected": "GO",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 66.0,
+      "stability": "BORDERLINE",
+      "scores": {
+        "demand_pain": 4.5,
+        "competition": 1.5,
+        "differentiation": 1.5,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_740e56221e65",
+      "cost_usd": 0.0,
+      "latency_s": 0.58,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_6446ea33b788",
+        "version": 1,
+        "run_id": "run_740e56221e65",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.5,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_ae2de4830d27#c31"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 1,
+              "trend_growth": 0.292
+            },
+            "reason": "1 complaint(s) across 10 sources on 2 platforms (card_ae2de4830d27#c31)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_0af709da9b24#c2",
+              "card_2057f6ffca05#c1",
+              "card_25a3e63932a5#c0",
+              "card_2b38a3715155#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 9,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "9 closely related product(s): AI-Powered-Resume-Builder, HeyCube, How has AI changed your project estimates and team composition?, How is your team handling the flood of PRs?",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.5,
+            "confidence": 0.48,
+            "evidence_ids": [
+              "card_ae2de4830d27#c31"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 1,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "1 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_0af709da9b24#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 122.0,
+              "available_hours": 1050.0,
+              "hours_margin": 7.607,
+              "skill_overlap": 1,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 122 h vs 1050 h available (margin +761%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_0af709da9b24#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_0af709da9b24#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "startup",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 122.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L21",
+      "profile": "team_startup",
+      "expected": "INSUFFICIENT_EVIDENCE",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 61.5,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 1.5,
+        "differentiation": 1.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_17bba2ec07d5",
+      "cost_usd": 0.0,
+      "latency_s": 0.51,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_2ab6b00d702e",
+        "version": 1,
+        "run_id": "run_17bba2ec07d5",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_d50570d42376#c1",
+              "card_cb4f2cfaac46#c7"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": -0.42
+            },
+            "reason": "0 complaint(s) across 12 sources on 2 platforms (card_d50570d42376#c1, card_cb4f2cfaac46#c7)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 1.5,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_0cd13e04bf7a#c0",
+              "card_34b0053f01d7#c0",
+              "card_7236594b84f6#c4",
+              "card_cb4f2cfaac46#c7"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "n_competitor_cards": 6,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "6 closely related product(s): GitHub R\u00e9sum\u00e9: Service that creates a r\u00e9sum\u00e9 based on your GitHub repos/activity, Help me transition my first app from ads to SaaS, Need help with students who've turned my class into a dating service, Personalized Wealth Management",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_d50570d42376#c1"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_d50570d42376#c1"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "estimated_hours": 69.0,
+              "available_hours": 1050.0,
+              "hours_margin": 14.217,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 69 h vs 1050 h available (margin +1422%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_d50570d42376#c1"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_d50570d42376#c1"
+            ],
+            "features": {
+              "n_sources": 12,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "startup",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 12,
+          "n_platforms": 2,
+          "estimated_hours": 69.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L25",
+      "profile": "team_startup",
+      "expected": "NO-GO",
+      "labelled_by": "draft:claude",
+      "predicted": "GO",
+      "score": 80.0,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.5,
+        "competition": 4.0,
+        "differentiation": 2.5,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.0
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_688521679cea",
+      "cost_usd": 0.0,
+      "latency_s": 0.54,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_3b4f02bcdc22",
+        "version": 1,
+        "run_id": "run_688521679cea",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.5,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "complaint_count": 1,
+              "trend_growth": 0.438
+            },
+            "reason": "1 complaint(s) across 9 sources on 2 platforms (card_4c5f8bac3442#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 4.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "n_competitor_cards": 1,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "1 closely related product(s): Study League",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 2.5,
+            "confidence": 0.48,
+            "evidence_ids": [
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "gap_complaints": 1,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "1 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "estimated_hours": 71.0,
+              "available_hours": 1050.0,
+              "hours_margin": 13.789,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 71 h vs 1050 h available (margin +1379%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.0,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_4c5f8bac3442#c1"
+            ],
+            "features": {
+              "n_sources": 9,
+              "n_platforms": 2,
+              "new_skills": [],
+              "goal": "startup",
+              "interest_match": 0
+            },
+            "reason": "new skills involved: mostly familiar stack",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 9,
+          "n_platforms": 2,
+          "estimated_hours": 71.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    },
+    {
+      "id": "L29",
+      "profile": "team_startup",
+      "expected": "PIVOT",
+      "labelled_by": "draft:claude",
+      "predicted": "PIVOT",
+      "score": 64.0,
+      "stability": "STABLE",
+      "scores": {
+        "demand_pain": 4.0,
+        "competition": 2.0,
+        "differentiation": 1.0,
+        "feasibility": 5.0,
+        "risk": 4.5,
+        "learning": 3.5
+      },
+      "missing": [],
+      "gates": {
+        "evidence": "pass",
+        "feasibility": "pass",
+        "risk": "pass",
+        "duplicate": "pass"
+      },
+      "run_id": "run_317440e10c44",
+      "cost_usd": 0.0,
+      "latency_s": 0.59,
+      "asked_question": false,
+      "behaviour": {
+        "finished": true,
+        "evidence_cited": true,
+        "budget_kept": true,
+        "kb_searched": true,
+        "trace_complete": true
+      },
+      "verdict_request": {
+        "idea_id": "idea_f8cb25a335d4",
+        "version": 1,
+        "run_id": "run_317440e10c44",
+        "profile": {
+          "user_id": "u_5c3d1aeae073",
+          "skills": [
+            "python",
+            "react",
+            "docker",
+            "kubernetes",
+            "llm"
+          ],
+          "hours_per_week": 25.0,
+          "weeks_available": 14,
+          "team_size": 3,
+          "compute": "paid",
+          "goal": "startup",
+          "interests": [
+            "ai",
+            "fintech",
+            "careers"
+          ],
+          "profile_version": 4
+        },
+        "scores": [
+          {
+            "dimension": "demand_pain",
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": [
+              "card_da76606362fa#c0",
+              "card_da76606362fa#c1"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "complaint_count": 0,
+              "trend_growth": 1.222
+            },
+            "reason": "0 complaint(s) across 10 sources on 2 platforms (card_da76606362fa#c0, card_da76606362fa#c1)",
+            "rubric_version": "demand_pain@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "competition",
+            "score": 2.0,
+            "confidence": 0.65,
+            "evidence_ids": [
+              "card_56d51f398c10#c0",
+              "card_da76606362fa#c0",
+              "card_f3975b5b23ff#c1",
+              "card_fce1339931c5#c2"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "n_competitor_cards": 4,
+              "competitor_stage": 0,
+              "competitor_funding": null
+            },
+            "reason": "4 closely related product(s): Plandex v2, PrepEdge-AI, YapCards (iOS), tech-interview-handbook",
+            "rubric_version": "competition@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "differentiation",
+            "score": 1.0,
+            "confidence": 0.4,
+            "evidence_ids": [
+              "card_da76606362fa#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "gap_complaints": 0,
+              "missing_features": 0,
+              "duplicate_similarity": 0.0
+            },
+            "reason": "0 complaint(s) about existing products show gaps to address",
+            "rubric_version": "differentiation@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "feasibility",
+            "score": 5.0,
+            "confidence": 0.7,
+            "evidence_ids": [
+              "card_da76606362fa#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "estimated_hours": 191.0,
+              "available_hours": 1050.0,
+              "hours_margin": 4.497,
+              "skill_overlap": 0,
+              "compute_need": "cpu"
+            },
+            "reason": "estimated 191 h vs 1050 h available (margin +450%)",
+            "rubric_version": "feasibility@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "risk",
+            "score": 4.5,
+            "confidence": 0.6,
+            "evidence_ids": [
+              "card_da76606362fa#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "risk_blockers": [],
+              "sensitive_data": [],
+              "platform_dependency": []
+            },
+            "reason": "no legal, privacy or platform-dependency concern found",
+            "rubric_version": "risk@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          },
+          {
+            "dimension": "learning",
+            "score": 3.5,
+            "confidence": 0.55,
+            "evidence_ids": [
+              "card_da76606362fa#c0"
+            ],
+            "features": {
+              "n_sources": 10,
+              "n_platforms": 2,
+              "new_skills": [
+                "ai"
+              ],
+              "goal": "startup",
+              "interest_match": 1
+            },
+            "reason": "new skills involved: ai",
+            "rubric_version": "learning@r1",
+            "model": "rubric-baseline@v1",
+            "abstained": false
+          }
+        ],
+        "facts": {
+          "n_sources": 10,
+          "n_platforms": 2,
+          "estimated_hours": 191.0,
+          "risk_blockers": [],
+          "duplicate_product": null,
+          "missing": []
+        },
+        "accepted_objections": []
+      }
+    }
+  ]
+}

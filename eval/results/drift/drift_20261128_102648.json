@@ -1,0 +1,33 @@
+{
+  "freshness": {
+    "newest_fetch": "2026-11-28",
+    "evidence_records": 7209,
+    "fetched_last_30d": 7209,
+    "last_ingestion": "2026-11-28T10:25:31.643402+00:00"
+  },
+  "coverage": {
+    "cards": 5280,
+    "cards_by_platform": {
+      "github": 2423,
+      "hackernews": 2880
+    },
+    "niches_by_status": {
+      "saturated": 3,
+      "flat": 6,
+      "rising": 20
+    }
+  },
+  "verdicts": {
+    "last_30d": {
+      "GO": 50,
+      "NO-GO": 34,
+      "INSUFFICIENT_EVIDENCE": 4,
+      "PIVOT": 50
+    },
+    "previous_30d": {},
+    "tvd_vs_previous_30d": null
+  },
+  "generated_at": "2026-11-28T10:26:48+00:00",
+  "compared_with": null,
+  "flags": []
+}
