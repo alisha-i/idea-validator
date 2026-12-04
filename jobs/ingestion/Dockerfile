@@ -1,0 +1,26 @@
+# M6i ingestion job — build from the repo root:  docker build -f jobs/ingestion/Dockerfile -t ingestion:<sha> .
+# EMBEDDER=bge downloads BAAI/bge-small-en-v1.5 at build time so the job runs offline in the cluster.
+FROM python:3.12.8-slim AS build
+ARG WITH_MODELS=1
+WORKDIR /app
+COPY libs/ /libs/
+COPY jobs/ingestion/requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt /libs/kbcore \
+ && if [ "$WITH_MODELS" = "1" ]; then pip install --no-cache-dir --prefix=/install "sentence-transformers==3.3.1" \
+      --extra-index-url https://download.pytorch.org/whl/cpu "torch==2.5.1+cpu"; fi
+
+FROM python:3.12.8-slim
+ARG WITH_MODELS=1
+RUN useradd -m -u 10001 app
+WORKDIR /app
+COPY --from=build /install /usr/local
+COPY jobs/ingestion/ingestion/ ./ingestion/
+COPY config/niches.yaml /config/niches.yaml
+COPY data/snapshot/ /data/snapshot/
+ENV NICHES_CONFIG=/config/niches.yaml HF_HOME=/models PYTHONUNBUFFERED=1
+RUN mkdir -p /models && chown 10001 /models
+USER 10001
+RUN if [ "$WITH_MODELS" = "1" ]; then python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; \
+SentenceTransformer('BAAI/bge-small-en-v1.5'); CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')"; fi
+ENTRYPOINT ["python", "-m", "ingestion"]
+CMD ["pending"]
