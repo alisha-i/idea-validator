@@ -1,0 +1,45 @@
+# M1 API gateway
+apiVersion: v1
+kind: Service
+metadata: { name: gateway, labels: { app: gateway } }
+spec:
+  selector: { app: gateway }
+  ports: [{ port: 8000, targetPort: 8000, name: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gateway, labels: { app: gateway, tier: app } }
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: gateway } }
+  template:
+    metadata:
+      labels: { app: gateway, tier: app }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: gateway
+          image: localhost:5001/gateway:dev   # tag replaced with the commit SHA by Jenkins / kustomize
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: DATABASE_URL } }
+            - name: JWT_SECRET
+              valueFrom: { secretKeyRef: { name: app-secrets, key: JWT_SECRET } }
+            - name: INTERNAL_TOKEN
+              valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, initialDelaySeconds: 10 }
+          resources:   # starting values; final numbers come from `kubectl top` measurements (docs/report)
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: "750m", memory: 512Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }

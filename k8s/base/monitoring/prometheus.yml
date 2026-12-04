@@ -1,0 +1,45 @@
+# Prometheus scrape config (M13). Same file for docker compose (monitoring profile) and Kubernetes (ConfigMap).
+# Static targets: the service names resolve in both (compose network and the idea-validator namespace).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+scrape_configs:
+  - job_name: gateway
+    metrics_path: /metrics
+    static_configs: [{ targets: ["gateway:8000"] }]
+  - job_name: orchestrator
+    metrics_path: /metrics
+    static_configs: [{ targets: ["orchestrator:8000"] }]
+  - job_name: verdict
+    metrics_path: /metrics
+    static_configs: [{ targets: ["verdict:8000"] }]
+  - job_name: scorer
+    metrics_path: /metrics
+    static_configs: [{ targets: ["scorer:8000"] }]
+  - job_name: tools
+    metrics_path: /metrics
+    static_configs: [{ targets: ["tools:8000"] }]
+  - job_name: scouts
+    metrics_path: /metrics
+    static_configs: [{ targets: ["scouts:8000"] }]
+  - job_name: kb
+    metrics_path: /metrics
+    static_configs: [{ targets: ["kb:8000"] }]
+  - job_name: analyst
+    metrics_path: /metrics
+    static_configs: [{ targets: ["analyst:8000"] }]
+  - job_name: ideation
+    metrics_path: /metrics
+    static_configs: [{ targets: ["ideation:8000"] }]
+  - job_name: validators
+    metrics_path: /metrics
+    static_configs: [{ targets: ["validators:8000"] }]
+  - job_name: critic
+    metrics_path: /metrics
+    static_configs: [{ targets: ["critic:8000"] }]
+  - job_name: agentops
+    metrics_path: /metrics
+    static_configs: [{ targets: ["agentops:8000"] }]
+  - job_name: model-server          # only present with the fine-tuned model (llama.cpp exposes /metrics)
+    metrics_path: /metrics
+    static_configs: [{ targets: ["model-server:8080"] }]

@@ -1,0 +1,46 @@
+# M6 Knowledge Base — hybrid search (keyword + vector + rerank)
+apiVersion: v1
+kind: Service
+metadata: { name: kb, labels: { app: kb } }
+spec:
+  selector: { app: kb }
+  ports: [{ port: 8000, targetPort: 8000, name: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: kb, labels: { app: kb, tier: app } }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: kb } }
+  template:
+    metadata:
+      labels: { app: kb, tier: app }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: kb
+          image: localhost:5001/kb:dev
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: REDIS_URL, value: "redis://redis:6379/2" }
+            - name: KB_DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: KB_DATABASE_URL } }
+            - name: INTERNAL_TOKEN
+              valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, initialDelaySeconds: 30 }
+          resources:
+            requests: { cpu: 200m, memory: 768Mi }
+            limits: { cpu: "1", memory: 1536Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: false, capabilities: { drop: ["ALL"] } }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: models, mountPath: /models }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        - { name: models, emptyDir: {} }

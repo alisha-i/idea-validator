@@ -1,0 +1,48 @@
+# M5 Tool Layer — the ONLY pod allowed to reach the internet (see networkpolicy.yaml)
+apiVersion: v1
+kind: Service
+metadata: { name: tools, labels: { app: tools } }
+spec:
+  selector: { app: tools }
+  ports: [{ port: 8000, targetPort: 8000, name: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: tools, labels: { app: tools, tier: app } }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: tools } }
+  template:
+    metadata:
+      labels: { app: tools, tier: app }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: tools
+          image: localhost:5001/tools:dev
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - { name: REDIS_URL, value: "redis://redis:6379/1" }
+            - name: GITHUB_TOKEN
+              valueFrom: { secretKeyRef: { name: app-secrets, key: GITHUB_TOKEN, optional: true } }
+            - name: REDDIT_CLIENT_ID
+              valueFrom: { secretKeyRef: { name: app-secrets, key: REDDIT_CLIENT_ID, optional: true } }
+            - name: REDDIT_CLIENT_SECRET
+              valueFrom: { secretKeyRef: { name: app-secrets, key: REDDIT_CLIENT_SECRET, optional: true } }
+            - name: PRODUCT_HUNT_TOKEN
+              valueFrom: { secretKeyRef: { name: app-secrets, key: PRODUCT_HUNT_TOKEN, optional: true } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, initialDelaySeconds: 10 }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "500m", memory: 256Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }

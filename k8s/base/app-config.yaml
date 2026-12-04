@@ -1,0 +1,37 @@
+# Non-secret settings shared by the services (Guide §9: weights, thresholds, budgets live in ConfigMaps).
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: app-config }
+data:
+  REDIS_URL: redis://redis:6379/0
+  ORCHESTRATOR_URL: http://orchestrator:8000
+  VERDICT_URL: http://verdict:8000
+  SCORER_URL: http://scorer:8000
+  KB_URL: http://kb:8000
+  SCOUTS_URL: http://scouts:8000
+  TOOLS_URL: http://tools:8000
+  ANALYST_URL: http://analyst:8000
+  IDEATION_URL: http://ideation:8000
+  VALIDATORS_URL: http://validators:8000
+  CRITIC_URL: http://critic:8000
+  AGENTOPS_URL: http://agentops:8000   # every Tracer ships its records here (M13)
+  # LLM for the agents (any OpenAI-compatible API); the key is in app-secrets. Empty → deterministic baselines.
+  LLM_BASE_URL: ""
+  LLM_MODEL: ""
+  LLM_PRICE_IN_PER_1K: "0.0005"
+  LLM_PRICE_OUT_PER_1K: "0.0015"
+  EMBEDDER: bge             # bge-small-en-v1.5 (must match between ingestion and search)
+  RERANKER: cross           # cross-encoder/ms-marco-MiniLM-L-6-v2
+  SELF_URL: http://gateway:8000
+  CORS_ORIGINS: http://localhost:8080,http://idea-validator.localhost
+  RUBRIC_SET_VERSION: r1
+  ENGINE_VERSION: m11@v1
+  # per-run budgets (M3 + M5)
+  DEFAULT_BUDGET_USD: "0.05"
+  MAX_STEPS: "120"
+  MAX_TOKENS: "120000"
+  MAX_PAGES: "40"
+  DEEP_SEARCH_COST_USD: "0.03"
+  MAX_DEBATE_ROUNDS: "3"
+  SCORER_MODE: heuristic
+  PYTHONDONTWRITEBYTECODE: "1"

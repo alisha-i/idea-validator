@@ -1,0 +1,49 @@
+# M13 AgenticOps — trace store (PVC), run index, prompt/rubric registry, metrics for Grafana
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: traces }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: agentops, labels: { app: agentops } }
+spec:
+  selector: { app: agentops }
+  ports: [{ port: 8000, targetPort: 8000, name: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: agentops, labels: { app: agentops, tier: ops } }
+spec:
+  replicas: 1                      # one writer on a ReadWriteOnce volume
+  revisionHistoryLimit: 5
+  strategy: { type: Recreate }     # RWO volume: the old pod must release it before the new one mounts it
+  selector: { matchLabels: { app: agentops } }
+  template:
+    metadata:
+      labels: { app: agentops, tier: ops }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: agentops
+          image: localhost:5001/agentops:dev
+          ports: [{ containerPort: 8000 }]
+          env:
+            - name: INTERNAL_TOKEN
+              valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, initialDelaySeconds: 10 }
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { cpu: "500m", memory: 256Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts:
+            - { name: traces, mountPath: /data/traces }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: traces, persistentVolumeClaim: { claimName: traces } }
+        - { name: tmp, emptyDir: {} }

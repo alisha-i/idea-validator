@@ -1,0 +1,45 @@
+# M7 Niche & Trend Analyst
+apiVersion: v1
+kind: Service
+metadata: { name: analyst, labels: { app: analyst } }
+spec:
+  selector: { app: analyst }
+  ports: [{ port: 8000, targetPort: 8000, name: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: analyst, labels: { app: analyst, tier: app } }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: analyst } }
+  template:
+    metadata:
+      labels: { app: analyst, tier: app }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: analyst
+          image: localhost:5001/analyst:dev
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: app-config } }]
+          env:
+            - name: KB_DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: KB_DATABASE_URL } }
+            - name: INTERNAL_TOKEN
+              valueFrom: { secretKeyRef: { name: app-secrets, key: INTERNAL_TOKEN } }
+            - name: LLM_API_KEY
+              valueFrom: { secretKeyRef: { name: app-secrets, key: LLM_API_KEY, optional: true } }
+          readinessProbe: { httpGet: { path: /ready, port: 8000 }, periodSeconds: 5, failureThreshold: 3 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 15, initialDelaySeconds: 10 }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { cpu: "1", memory: 768Mi }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: ["ALL"] } }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - { name: tmp, emptyDir: {} }
