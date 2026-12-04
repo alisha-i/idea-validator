@@ -19,6 +19,7 @@ project on GitHub with many real commits and PRs reviewed by Musfirah, and give 
 | Branch protection | (GitHub settings, guidance) | ruleset on the default branch: PR required, 1 approval, no bypass |
 | CI fix 1 | `.github/workflows/pr-checks.yml` | `trivy-action@0.28.0` tag no longer exists (removed after the March 2026 Trivy supply-chain incident) -> pinned `v0.36.0` |
 | CI fix 2 | 14 Python Dockerfiles, `services/ui/Dockerfile` | Trivy then correctly failed every image on a CRITICAL OS-package CVE in the old base image (perl, CVE-2026-8376) -> `apt-get upgrade` / `apk upgrade` in the final stage |
+| CI fix 3 | `services/gateway/requirements.txt` | Trivy found CRITICAL CVE-2026-102268 in PyJWT 2.10.1 (gateway) -> bumped to the fixed 2.14.0; checked HS256 encode/decode still works |
 | Merge-conflict demo | `README.md` on `docs/readme-status-a` / `-b` | two branches edit the same lines; conflict resolved in the GitHub editor |
 
 ### What I did / changed myself
