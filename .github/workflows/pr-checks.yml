@@ -162,7 +162,7 @@ jobs:
         run: |
           case "${{ matrix.image }}" in ingestion) mod="ingestion.__main__";; evaluation) mod="evaluation.__main__";; *) mod="src.main";; esac
           docker run --rm --entrypoint python ${{ matrix.image }}:${{ github.sha }} -c "import $mod; print('import ok')"
-      - uses: aquasecurity/trivy-action@0.28.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "${{ matrix.image }}:${{ github.sha }}"
           exit-code: "1"
