@@ -209,3 +209,5 @@ Official APIs only, `robots.txt` and rate limits respected, no logins and no pri
 ---
 
 <sub>Decision support, not a prediction of success. Built by <b>&lt;your name&gt;</b> as a solo semester project (instructor-approved), with PR reviews by Musfirah.</sub>
+
+**Status:** final submission build - December 2026
