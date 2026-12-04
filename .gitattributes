@@ -1,0 +1,13 @@
+# Keep Linux line endings for files that run inside containers / Linux runners even when edited on Windows
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+Jenkinsfile text eol=lf
+Dockerfile text eol=lf
+*.conf text eol=lf
+*.ps1 text eol=crlf
+*.gz binary
+*.png binary
+*.gguf binary

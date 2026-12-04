@@ -1,0 +1,37 @@
+# secrets
+.env
+*.pem
+kubeconfig*
+# python
+.venv/
+.ci/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+junit-*.xml
+*.db
+# node
+node_modules/
+services/ui/dist/
+services/ui/coverage/
+# models / data that must not be committed (use release assets)
+*.gguf
+*.safetensors
+jobs/finetune/outputs/
+eval/results/*.tmp
+# local redis dumps
+dump.rdb
+.run/
+.hypothesis/
+
+# Playwright artefacts
+services/ui/test-results/
+services/ui/playwright-report/
+services/ui/e2e/*.png
+
+# build metadata
+*.egg-info/
+*.tsbuildinfo
