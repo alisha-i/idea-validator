@@ -1,0 +1,40 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: idea-validator
+labels:
+  - pairs: { app.kubernetes.io/part-of: idea-validator }
+resources:
+  - namespace.yaml
+  - app-config.yaml
+  - generated/verdict-rules.yaml
+  - postgres.yaml
+  - redis.yaml
+  - migrate-job.yaml
+  - gateway.yaml
+  - orchestrator.yaml
+  - verdict.yaml
+  - scorer.yaml
+  - ui.yaml
+  - tools.yaml
+  - scouts.yaml
+  - kb.yaml
+  - analyst.yaml
+  - ideation.yaml
+  - validators.yaml
+  - critic.yaml
+  - agentops.yaml
+  - evaluation.yaml
+  - monitoring/monitoring.yaml
+  - cronjobs.yaml
+  - hpa.yaml
+  - ingress.yaml
+  - networkpolicy.yaml
+configMapGenerator:   # M13 dashboard config — one copy of each file, also mounted by docker compose
+  - name: prometheus-config
+    files: [monitoring/prometheus.yml]
+  - name: grafana-datasource
+    files: [monitoring/grafana-datasource.yml]
+  - name: grafana-dashboard-provider
+    files: [monitoring/grafana-dashboards.yml]
+  - name: grafana-dashboards
+    files: [monitoring/dashboard-agenticops.json]

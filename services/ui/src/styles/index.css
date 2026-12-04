@@ -1,0 +1,93 @@
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/ibm-plex-sans";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light theme ("daylight editor"): cool paper, indigo-slate ink, violet caret. */
+:root {
+  --paper: 244 245 250;    /* #F4F5FA */
+  --surface: 255 255 255;
+  --raised: 236 238 246;   /* #ECEEF6 */
+  --ink: 27 33 53;         /* #1B2135 */
+  --muted: 94 103 130;     /* #5E6782 */
+  --line: 220 224 236;     /* #DCE0EC */
+  --signal: 109 74 224;    /* #6D4AE0 */
+  --string: 11 122 147;    /* #0B7A93 */
+  --go: 18 134 90;
+  --pivot: 168 106 6;
+  --nogo: 194 58 58;
+  --unknown: 104 112 138;
+  --s1: 109 74 224;        /* #6D4AE0 */
+  --s2: 11 131 160;        /* #0B83A0 */
+  --s3: 194 96 43;         /* #C2602B */
+  color-scheme: light;
+}
+
+/* Dark theme (default): midnight indigo, not black — long sessions stay easy on the eyes. */
+.dark {
+  --paper: 15 19 32;       /* #0F1320 */
+  --surface: 21 26 43;     /* #151A2B */
+  --raised: 28 35 56;      /* #1C2338 */
+  --ink: 216 222 238;      /* #D8DEEE */
+  --muted: 133 144 173;    /* #8590AD */
+  --line: 40 50 82;        /* #283252 */
+  --signal: 167 139 250;   /* #A78BFA */
+  --string: 103 212 232;   /* #67D4E8 */
+  --go: 91 214 154;
+  --pivot: 245 180 81;
+  --nogo: 242 115 115;
+  --unknown: 138 148 176;
+  --s1: 148 121 240;       /* #9479F0 */
+  --s2: 47 175 200;        /* #2FAFC8 */
+  --s3: 217 122 72;        /* #D97A48 */
+  color-scheme: dark;
+}
+
+@layer base {
+  html { font-feature-settings: "calt" 1, "zero" 1; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-paper text-ink font-sans; }
+  h1, h2, h3 { @apply font-mono text-ink; letter-spacing: -0.02em; font-weight: 650; }
+  :focus-visible { outline: 2px solid rgb(var(--signal)); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: rgb(var(--signal) / 0.28); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+  code, kbd, samp, pre { @apply font-mono; }
+}
+
+@layer components {
+  .num { font-variant-numeric: tabular-nums; @apply font-mono; }
+  .panel { @apply rounded-soft border border-line bg-surface; }
+  .field { @apply w-full rounded-tight border border-line bg-raised/60 px-3 py-2 text-base text-ink placeholder:text-muted/70
+           transition-[border-color,box-shadow,background-color] duration-150
+           focus:border-signal focus:bg-surface focus:outline-none focus:ring-4 focus:ring-signal/15; }
+  .label { @apply mb-1.5 block font-mono text-sm text-muted; }
+  .hint { @apply text-sm text-muted; }
+  .btn { @apply inline-flex select-none items-center justify-center gap-2 rounded-tight px-4 py-2 font-mono text-sm font-medium
+         transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-out active:translate-y-px
+         disabled:pointer-events-none disabled:opacity-45; }
+  .btn-primary { @apply btn bg-signal text-white shadow-[0_0_0_1px_rgb(var(--signal)),0_8px_24px_-12px_rgb(var(--signal)/0.8)]
+                 hover:brightness-110 dark:text-[#140F2A]; }
+  .btn-signal { @apply btn-primary; }
+  .btn-quiet { @apply btn border border-line bg-surface text-ink hover:border-signal/60 hover:bg-raised; }
+  .btn-link { @apply font-mono text-signal underline-offset-4 transition-colors hover:underline; }
+  .chip { @apply inline-flex items-center gap-1 rounded-tight border border-line bg-raised/70 px-2 py-0.5 font-mono text-xs text-ink
+          transition-colors; }
+  .kbd { @apply rounded-[3px] border border-b-2 border-line bg-raised px-1.5 py-px font-mono text-[0.7rem] text-muted; }
+  .tok-key { @apply text-signal; }
+  .tok-str { @apply text-string; }
+  .tok-num { @apply text-pivot; }
+  .tok-com { @apply text-muted/80 italic; }
+  /* INSUFFICIENT EVIDENCE is never a colour alone: it is hatched, so it reads as "no reading". */
+  .hatch { background-image: repeating-linear-gradient(135deg, rgb(var(--unknown) / 0.22) 0 6px, transparent 6px 12px); }
+  /* Faint dot grid behind the editor area — the one texture in the system. */
+  .grid-bg { background-image: radial-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px); background-size: 22px 22px; }
+  .caret::after { content: ""; display: inline-block; width: 0.55ch; height: 1em; margin-left: 0.12ch; vertical-align: -0.12em;
+                  background: rgb(var(--signal)); animation: blink 1.05s step-end infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }

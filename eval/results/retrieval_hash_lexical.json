@@ -1,0 +1,899 @@
+{
+  "cards": 5275,
+  "queries": 24,
+  "judged_queries": 24,
+  "embedder": "hash-384@v1",
+  "reranker": "lexical-bm25@v1",
+  "summary": {
+    "keyword": {
+      "recall@5": 0.817,
+      "mrr@10": 0.903,
+      "ndcg@10": 0.811,
+      "p@5": 0.817
+    },
+    "vector": {
+      "recall@5": 0.8,
+      "mrr@10": 0.931,
+      "ndcg@10": 0.781,
+      "p@5": 0.8
+    },
+    "hybrid": {
+      "recall@5": 0.85,
+      "mrr@10": 0.958,
+      "ndcg@10": 0.827,
+      "p@5": 0.85
+    },
+    "hybrid_rerank": {
+      "recall@5": 0.85,
+      "mrr@10": 0.897,
+      "ndcg@10": 0.825,
+      "p@5": 0.85
+    }
+  },
+  "per_query": [
+    {
+      "id": "q01",
+      "query": "app that turns a course syllabus into a weekly study schedule",
+      "n_relevant": 45,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.718,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.498,
+        "p@5": 0.6
+      },
+      "hybrid": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.618,
+        "p@5": 0.8
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.2,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.085,
+        "p@5": 0.2
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "book-to-course-skill",
+        "LearnKit",
+        "dsh-web-studyhub"
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "spaced repetition flashcards for learning",
+      "n_relevant": 277,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "Learning Go with flashcards and spaced repetition",
+        "Learning Go with flashcards and spaced repetition",
+        "Spaced-repetition flashcards linked to your learning materials"
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "pomodoro timer to stay focused while working",
+      "n_relevant": 136,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 0.2,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.139,
+        "p@5": 0.2
+      },
+      "hybrid": {
+        "recall@5": 0.6,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.619,
+        "p@5": 0.6
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.637,
+        "p@5": 0.4
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "pomatez",
+        "Launched Productivity App: distraction-free to-do list and focus timer",
+        "How to sell your app/side project while working full-time?"
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "habit tracker with streaks",
+      "n_relevant": 119,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "streak",
+        "habit-tracker",
+        "beaverhabits"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "personal budget and expense tracking app",
+      "n_relevant": 314,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.936,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "moneymatter",
+        "Ledgerly",
+        "BudgetBudy"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "build a resume or CV from a template",
+      "n_relevant": 108,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.8,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.716,
+        "p@5": 0.8
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "resume-builder",
+        "rendercv",
+        "resume-builder"
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "prepare for coding interviews",
+      "n_relevant": 97,
+      "keyword": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.698,
+        "p@5": 0.6
+      },
+      "vector": {
+        "recall@5": 0.4,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.515,
+        "p@5": 0.4
+      },
+      "hybrid": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.603,
+        "p@5": 0.6
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.8,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.637,
+        "p@5": 0.8
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "Flashcards to Prepare for Coding Interviews",
+        "Programming-Aptitude-Interview-Prep",
+        "SDE-Interview-and-Prep-Roadmap"
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "markdown note taking app with links between notes",
+      "n_relevant": 213,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "joplin",
+        "Lumina-Note",
+        "flatnotes"
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "self-hosted open source alternative to a paid SaaS",
+      "n_relevant": 445,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.922,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.936,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "Open SaaS",
+        "awesome-open-source-saas-alternatives",
+        "every-app"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "browser extension that blocks distracting websites",
+      "n_relevant": 128,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.934,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "metamask-extension",
+        "svg-screenshots",
+        "Focuser"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "kanban board to manage tasks",
+      "n_relevant": 157,
+      "keyword": {
+        "recall@5": 0.4,
+        "mrr@10": 0.333,
+        "ndcg@10": 0.556,
+        "p@5": 0.4
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.934,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "Task-Board",
+        "kanban-tasker-uwp",
+        "godot_kanban_tasks"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "track time spent on projects for freelancers",
+      "n_relevant": 163,
+      "keyword": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.665,
+        "p@5": 0.6
+      },
+      "vector": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.614,
+        "p@5": 0.6
+      },
+      "hybrid": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.675,
+        "p@5": 0.6
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.633,
+        "p@5": 0.8
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "Yet Another Productivity App",
+        "TimeTracker",
+        "pejota"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "generate invoices for freelance clients",
+      "n_relevant": 111,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "invoicerr",
+        "InvoicePlane",
+        "laravel-invoices"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "team knowledge base or internal wiki",
+      "n_relevant": 143,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.6,
+        "mrr@10": 0.333,
+        "ndcg@10": 0.641,
+        "p@5": 0.6
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "Has AI coding changed who builds your internal tools?",
+        "Has AI coding changed who builds your internal tools?",
+        "sage-wiki"
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "tool that writes standup notes from git commits",
+      "n_relevant": 62,
+      "keyword": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.494,
+        "p@5": 0.6
+      },
+      "vector": {
+        "recall@5": 0.6,
+        "mrr@10": 0.333,
+        "ndcg@10": 0.359,
+        "p@5": 0.6
+      },
+      "hybrid": {
+        "recall@5": 0.6,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.662,
+        "p@5": 0.6
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.857,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "git-conventional-commits",
+        "Are clean Git commits still worth it?",
+        "git-cliff"
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "command line tool for developers",
+      "n_relevant": 410,
+      "keyword": {
+        "recall@5": 0.8,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.78,
+        "p@5": 0.8
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "scrt",
+        "Mac-CLI",
+        "hiero-cli"
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "learn a new language with daily practice",
+      "n_relevant": 81,
+      "keyword": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.578,
+        "p@5": 0.4
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.931,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.718,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.915,
+        "p@5": 0.8
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "rustfinity",
+        "New iOS app to learn 16 languages with smart flashcards",
+        "LanguageLearning"
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "quiz generator for teachers",
+      "n_relevant": 125,
+      "keyword": {
+        "recall@5": 0.8,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.628,
+        "p@5": 0.8
+      },
+      "vector": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.394,
+        "p@5": 0.4
+      },
+      "hybrid": {
+        "recall@5": 0.2,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.435,
+        "p@5": 0.2
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "jupyterquiz",
+        "MLH-Quizzet",
+        "Skill-Anything"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "password manager that keeps secrets safe",
+      "n_relevant": 126,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.934,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.905,
+        "p@5": 0.8
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.922,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "pwsafe",
+        "secrets-manager",
+        "scrt"
+      ]
+    },
+    {
+      "id": "q20",
+      "query": "meal planner and recipe organizer",
+      "n_relevant": 17,
+      "keyword": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.845,
+        "p@5": 0.8
+      },
+      "vector": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.821,
+        "p@5": 0.8
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.936,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.738,
+        "p@5": 0.8
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "RecipeSage",
+        "mealie",
+        "Study Cal: Student Planner and Organizer"
+      ]
+    },
+    {
+      "id": "q21",
+      "query": "users complaining that the app is slow",
+      "n_relevant": 19,
+      "keyword": {
+        "recall@5": 0.2,
+        "mrr@10": 0.333,
+        "ndcg@10": 0.11,
+        "p@5": 0.2
+      },
+      "vector": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.359,
+        "p@5": 0.4
+      },
+      "hybrid": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.33,
+        "p@5": 0.4
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.359,
+        "p@5": 0.4
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "My computer was too slow to run this Flash game, so I decompiled it",
+        "ohmyzsh",
+        "python-poetry/poetry: Poetry is extremely slow when resolving the dependencies"
+      ]
+    },
+    {
+      "id": "q22",
+      "query": "feature request for exporting data",
+      "n_relevant": 68,
+      "keyword": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.542,
+        "p@5": 0.4
+      },
+      "vector": {
+        "recall@5": 0.4,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.393,
+        "p@5": 0.4
+      },
+      "hybrid": {
+        "recall@5": 0.6,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.319,
+        "p@5": 0.6
+      },
+      "hybrid_rerank": {
+        "recall@5": 0.8,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.637,
+        "p@5": 0.8
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "excalidraw",
+        "worldmonitor",
+        "memos"
+      ]
+    },
+    {
+      "id": "q23",
+      "query": "dashboard to visualise personal data and analytics",
+      "n_relevant": 262,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "mintable",
+        "FinBodhi",
+        "global-analytics-dashboard"
+      ]
+    },
+    {
+      "id": "q24",
+      "query": "rss feed reader to follow blogs",
+      "n_relevant": 110,
+      "keyword": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "vector": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "hybrid_rerank": {
+        "recall@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0,
+        "p@5": 1.0
+      },
+      "embedder": "hash-384@v1",
+      "reranker": "lexical-bm25@v1",
+      "top3": [
+        "Favourite personal blogs and RSS feeds?",
+        "NetNewsWire",
+        "rssmonster"
+      ]
+    }
+  ]
+}

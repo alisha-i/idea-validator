@@ -1,0 +1,31 @@
+# M1 web UI (nginx serving the built React app; API address injected at start-up)
+apiVersion: v1
+kind: Service
+metadata: { name: ui, labels: { app: ui } }
+spec:
+  selector: { app: ui }
+  ports: [{ port: 80, targetPort: 8080, name: http }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ui, labels: { app: ui, tier: web } }
+spec:
+  replicas: 2
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: ui } }
+  template:
+    metadata: { labels: { app: ui, tier: web } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 101 }
+      containers:
+        - name: ui
+          image: localhost:5001/ui:dev
+          env: [{ name: API_URL, value: /api }]
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 15 }
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 128Mi }
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: ["ALL"] } }

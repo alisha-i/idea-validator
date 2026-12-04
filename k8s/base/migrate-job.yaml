@@ -1,0 +1,22 @@
+# Runs Alembic migrations before the gateway rolls out (re-created by Jenkins on every deploy).
+apiVersion: batch/v1
+kind: Job
+metadata: { name: migrate, labels: { app: migrate } }
+spec:
+  backoffLimit: 4
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata: { labels: { app: migrate } }
+    spec:
+      restartPolicy: OnFailure
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      containers:
+        - name: migrate
+          image: localhost:5001/gateway:dev
+          command: ["alembic", "upgrade", "head"]
+          env:
+            - name: DATABASE_URL
+              valueFrom: { secretKeyRef: { name: app-secrets, key: DATABASE_URL } }
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { cpu: 500m, memory: 256Mi }
