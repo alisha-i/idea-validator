@@ -1,0 +1,40 @@
+# M5 Tool Layer — the single controlled exit to the internet.
+# Only hosts listed here can be fetched. Each host has its own rate limit and cache TTL.
+# Credentials are injected by M5 from environment variables (K8s Secret) — scouts never hold keys.
+user_agent: "IdeaValidatorBot/1.0 (CS4032 student project; respects robots.txt; contact: see repo README)"
+max_bytes: 2000000
+timeout_s: 15
+max_wait_s: 20          # how long a caller may wait for a rate-limit slot before getting 429
+robots_ttl_s: 3600
+
+domains:
+  hacker-news.firebaseio.com:
+    rate_per_min: 120
+    cache_ttl_s: 3600
+    official_api: true
+  hn.algolia.com:
+    rate_per_min: 60     # Algolia HN API allows 10k/hour; we stay far below
+    cache_ttl_s: 3600
+    official_api: true
+  api.github.com:
+    rate_per_min: 8      # unauthenticated search: 10/min; with GITHUB_TOKEN raise to 25
+    cache_ttl_s: 21600
+    official_api: true
+    auth: { header: Authorization, env: GITHUB_TOKEN, format: "Bearer {token}" }
+  oauth.reddit.com:
+    rate_per_min: 60     # Reddit API: 100 QPM per OAuth client
+    cache_ttl_s: 3600
+    official_api: true
+    # app-only OAuth: M5 exchanges REDDIT_CLIENT_ID / REDDIT_CLIENT_SECRET for a token and caches it
+    auth: { header: Authorization, kind: oauth_client_credentials, token_url: "https://www.reddit.com/api/v1/access_token",
+            client_id_env: REDDIT_CLIENT_ID, client_secret_env: REDDIT_CLIENT_SECRET, format: "Bearer {token}" }
+  www.reddit.com:
+    rate_per_min: 10
+    cache_ttl_s: 3600
+    official_api: false
+  api.producthunt.com:
+    rate_per_min: 30
+    cache_ttl_s: 3600
+    official_api: true
+    methods: [GET, POST]   # GraphQL
+    auth: { header: Authorization, env: PRODUCT_HUNT_TOKEN, format: "Bearer {token}" }
