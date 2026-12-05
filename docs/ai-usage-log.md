@@ -4,6 +4,35 @@ Required by the brief (D §1.3, Guide §11.2): what AI wrote, what I changed, an
 
 ---
 
+## Session 8 - Sat 5 Dec 2026 (fine-tuning hand check, Jenkins on minikube, report) - Claude (Anthropic), via Claude app
+
+**What I asked for:** finish the remaining work (fine-tuning, Jenkins, evaluation labels, report) in 3-4 hours, tell
+me exactly what to run, and keep this log updated.
+
+### What the AI did
+| Area | Files | Notes |
+|---|---|---|
+| Fine-tuning hand check | (guidance) | how to run `finetune.review` honestly: change the drafts I disagree with, not just press Enter |
+| Re-check option | `jobs/finetune/finetune/review.py` | `--ids` re-opens chosen examples so I can change a label I had already accepted |
+| Jenkins for minikube | `Jenkinsfile`, `jenkins/Dockerfile`, `jenkins/docker-compose.jenkins.yml`, `scripts/build_images.sh`, `scripts/deploy.sh`, `scripts/jenkins_kubeconfig.ps1` | pipeline was written for kind + a local registry; now: Jenkins 2.580.2 LTS on minikube's Docker network, images tagged by SHA and loaded into the minikube node (`docker save | docker exec ... docker load`), `OVERLAY`/`WITH_MODELS` switches, smoke test through `kubectl port-forward`, kubeconfig as a Jenkins Secret-file credential |
+
+### What I did / changed myself
+- Hand-checked all 66 fine-tuning test labels (`python -m finetune.review --reviewer Alisha`). I first accepted every draft;
+  the AI then pointed out 5 labels that looked inconsistent with the rubric (three demand_pain scores of 3.0 with zero
+  complaints in the evidence, a risk of 5.0 that ignored the Slack API dependency, a differentiation of 3.0 although
+  TaxHacker already handles receipts). I re-checked them with a new `--ids` option and changed all 5 (66 checked, 5 changed,
+  mean change 0.053). Honest limit: my labels are anchored to the AI drafts.
+- Confirmed the 30 labelled verdicts (`python -m evaluation review`). I first accepted all drafts; following Guide 10
+  ("calling GO on an idea experts marked NO-GO is worse than missing a good idea") the AI pointed out four GO drafts in
+  crowded spaces with well-known products (L14 palette generator, L17 LLM PR reviewer, L22 visual-diff tool, L30 GitHub
+  kanban). I decided to change all four to PIVOT. 30 confirmed, 4 changed.
+
+### Why
+Guide 6.1 needs >= 60 hand-checked labels; Guide 8.2 needs Jenkins to build, tag by SHA, push, deploy, smoke test, with a
+green and a failing run.
+
+---
+
 ## Session 7 - Fri 4 Dec 2026 (submission night: third source, GitHub, CI) - Claude (Anthropic), via Claude app
 
 **What I asked for:** read both course PDFs and the code, give me an honest checklist of what is done and what is
