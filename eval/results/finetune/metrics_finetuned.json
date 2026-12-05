@@ -1,0 +1,15 @@
+{
+  "backend": "finetuned",
+  "label": "Fine-tuned Qwen2.5-1.5B (QLoRA, ours)",
+  "source": "..\\..\\eval\\results\\finetune\\pred_finetuned.jsonl",
+  "note": "latency measured on the Kaggle T4 GPU, not comparable with CPU serving",
+  "n": 66,
+  "mae": 0.825,
+  "within_1": 0.857,
+  "valid_json": 1.0,
+  "real_evidence_ids": 1.0,
+  "schema_valid": 1.0,
+  "abstain_agreement": 0.955,
+  "latency_ms_p50": 1223.3,
+  "cost_per_score_usd": 0.0
+}
