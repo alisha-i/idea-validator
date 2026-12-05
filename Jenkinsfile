@@ -33,14 +33,14 @@ pipeline {
       }
     }
     stage('Build + tag (commit SHA)') {
-      steps { sh 'PUSH=0 MINIKUBE_NODE= ./scripts/build_images.sh $TAG' }
+      steps { sh 'PUSH=0 MINIKUBE_NODE= bash scripts/build_images.sh $TAG' }
     }
     stage('Push (load into the cluster)') {
       // no registry on a laptop: images go straight into the minikube node's image store, tagged by SHA
       steps { sh 'for i in gateway orchestrator verdict scorer tools scouts kb analyst ideation validators critic agentops ingestion evaluation ui; do docker save $REGISTRY/$i:$TAG | docker exec -i $MINIKUBE_NODE docker load; done' }
     }
     stage('Deploy to test cluster') {
-      steps { sh '. .ci/bin/activate && ./scripts/deploy.sh $TAG' }
+      steps { sh '. .ci/bin/activate && bash scripts/deploy.sh $TAG' }
     }
     stage('Smoke test') {
       steps {
@@ -56,7 +56,7 @@ pipeline {
     }
     stage('Nightly evaluation') {
       when { triggeredBy 'TimerTrigger' }
-      steps { sh './scripts/check_eval.sh $TAG' }   // fails the build on a regression vs eval/baseline_eval.json
+      steps { sh 'bash scripts/check_eval.sh $TAG' }   // fails the build on a regression vs eval/baseline_eval.json
     }
   }
   post {
