@@ -1,5 +1,5 @@
-// Guide §8.2 — delivery pipeline: runs after merge to main (SCM polling) and nightly (full evaluation).
-// Any failing stage stops the pipeline: nothing is deployed.
+// Guide 8.2 - delivery pipeline: runs after merge to main (SCM polling) and nightly (full evaluation).
+// Any failing stage stops the pipeline: nothing is deployed. Target: the local minikube cluster (scripts/k8s.ps1).
 pipeline {
   agent any
   triggers {
@@ -8,8 +8,11 @@ pipeline {
   }
   options { timestamps(); disableConcurrentBuilds(); timeout(time: 45, unit: 'MINUTES') }
   environment {
-    REGISTRY = 'localhost:5001'
-    KUBECONFIG = credentials('kubeconfig-idea-validator')   // Jenkins credential, never in the repo
+    REGISTRY      = 'localhost:5001'                         // image name prefix used by the manifests
+    MINIKUBE_NODE = 'idea-validator'                         // minikube node container (docker driver)
+    OVERLAY       = 'k8s/overlays/minikube'
+    WITH_MODELS   = '0'                                      // light images for a laptop cluster (hash embedder)
+    KUBECONFIG    = credentials('kubeconfig-idea-validator') // Jenkins credential, never in the repo
   }
   stages {
     stage('Checkout') {
@@ -29,16 +32,26 @@ pipeline {
       }
     }
     stage('Build + tag (commit SHA)') {
-      steps { sh 'PUSH=0 ./scripts/build_images.sh $TAG' }
+      steps { sh 'PUSH=0 MINIKUBE_NODE= ./scripts/build_images.sh $TAG' }
     }
-    stage('Push') {
-      steps { sh 'for i in gateway orchestrator verdict scorer tools scouts kb analyst ideation validators critic agentops ingestion evaluation ui; do docker push $REGISTRY/$i:$TAG; done' }
+    stage('Push (load into the cluster)') {
+      // no registry on a laptop: images go straight into the minikube node's image store, tagged by SHA
+      steps { sh 'for i in gateway orchestrator verdict scorer tools scouts kb analyst ideation validators critic agentops ingestion evaluation ui; do docker save $REGISTRY/$i:$TAG | docker exec -i $MINIKUBE_NODE docker load; done' }
     }
     stage('Deploy to test cluster') {
-      steps { sh './scripts/deploy.sh $TAG' }
+      steps { sh '. .ci/bin/activate && ./scripts/deploy.sh $TAG' }
     }
     stage('Smoke test') {
-      steps { sh './scripts/smoke_test.sh' }
+      steps {
+        sh '''
+          . .ci/bin/activate
+          kubectl -n idea-validator port-forward svc/gateway 18000:8000 > pf.log 2>&1 &
+          PF=$!; sleep 5
+          rc=0; python scripts/smoke_test.py --api http://localhost:18000 || rc=$?
+          kill $PF || true
+          exit $rc
+        '''
+      }
     }
     stage('Nightly evaluation') {
       when { triggeredBy 'TimerTrigger' }

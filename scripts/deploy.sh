@@ -4,12 +4,12 @@ set -euo pipefail
 TAG=${1:-$(git rev-parse --short=7 HEAD)}
 NS=idea-validator
 python3 scripts/sync_configmap.py --check
-cd k8s/overlays/local
+OVERLAY=${OVERLAY:-k8s/overlays/local}
+cd "$OVERLAY"
 for img in gateway orchestrator verdict scorer tools scouts kb analyst ideation validators critic agentops ingestion evaluation ui; do kustomize edit set image "localhost:5001/$img=localhost:5001/$img:$TAG"; done
 cd - >/dev/null
-OVERLAY=k8s/overlays/local
 DEPLOYS="agentops verdict scorer tools kb analyst ideation validators critic scouts orchestrator gateway ui"
-if [ -f models/scorer-q4_k_m.gguf ]; then   # fine-tuned model available → deploy it too (M10)
+if [ "$OVERLAY" = "k8s/overlays/local" ] && [ -f models/scorer-q4_k_m.gguf ]; then   # fine-tuned model available → deploy it too (M10)
   (cd k8s/overlays/local-model && kustomize edit set image "localhost:5001/model-server=localhost:5001/model-server:$TAG")
   OVERLAY=k8s/overlays/local-model
   DEPLOYS="model-server $DEPLOYS"

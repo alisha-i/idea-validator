@@ -1,11 +1,21 @@
-# docker compose -f jenkins/docker-compose.jenkins.yml up -d --build   →  http://localhost:8080 (host network)
+# Jenkins in Docker for the local minikube cluster (Windows / Docker Desktop):
+#   docker compose -f jenkins/docker-compose.jenkins.yml up -d --build   ->  http://localhost:8085
+# It joins minikube's Docker network ("idea-validator") so it can reach the API server at <minikube ip>:8443,
+# and uses the host Docker socket to build images and load them into the minikube node container.
 services:
   jenkins:
     build: .
-    network_mode: host   # reaches the kind API server and localhost:5001 registry
+    ports: ["8085:8080"]
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"   # local demo only; never expose this port
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
     user: root
+    networks: [minikube]
+networks:
+  minikube:
+    name: idea-validator
+    external: true
 volumes:
   jenkins_home:

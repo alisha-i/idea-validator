@@ -1,5 +1,24 @@
 # Project state
 
+## Status at 2:20 am, Sat 5 Dec 2026 (submission ~6 Dec) - read this first
+**Done on 4-5 Dec:** third source (Product Hunt, 100 records -> snapshot GitHub 4,305 + HN 3,000 + PH 100) ·
+GitHub repo `alisha-i/idea-validator` (public, ~80 commits, ruleset: PR + 1 approval, no bypass) · 8 module PRs +
+fix PRs reviewed by Musfirah · merge-conflict PR #9 resolved · failing Actions run (Trivy CRITICAL) and green run after
+fixes (trivy-action v0.36.0, base-image `apt-get upgrade`, PyJWT 2.14.0) · Kubernetes on **minikube + Calico**
+(`scripts/k8s.ps1`): all pods running, NetworkPolicy test, rollout + rollback, `kubectl top` (~4.2 GiB, 530m CPU).
+
+**Left for 5 Dec, in this order (target 3-4 h):**
+1. Fine-tuning: `python -m finetune.review` (66 hand checks) -> `prepare` -> Kaggle run (start early, runs alone) ->
+   `evaluate` -> comparison table -> GGUF as GitHub Release asset.
+2. Jenkins (while Kaggle runs): adapt Jenkinsfile/scripts from kind to minikube, one green + one failing run.
+3. Confirm the 30 labelled verdicts (`python -m evaluation review`) -> re-run evaluation -> confusion matrices.
+4. Requests/limits: set from the `kubectl top` measurements; document how they were measured.
+5. Report PDF (<= 10 pages, black and white), screenshots with captions, contribution table signed by Musfirah,
+   AI-usage log final ("what I changed" column).
+6. Ruleset: add required status checks.
+
+---
+
 **Deadline:** ~1–2 Dec 2026 · **Today:** Sat 28 Nov (Days 1–5 done — all code built) · **Coverage of the brief: 83 %** (Day 1: 60 %, Day 2: 68 %, Day 3: 75 %, Day 4: 78 %, Day 5: 83 %) · **Owner:** me (solo, instructor-approved) · **PR reviewer:** Musfirah
 
 ## Done (Day 1)
