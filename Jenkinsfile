@@ -37,7 +37,7 @@ pipeline {
     }
     stage('Push (load into the cluster)') {
       // no registry on a laptop: images go straight into the minikube node's image store, tagged by SHA
-      steps { sh 'for i in gateway orchestrator verdict scorer tools scouts kb analyst ideation validators critic agentops ingestion evaluation ui; do docker save $REGISTRY/$i:$TAG | docker exec -i $MINIKUBE_NODE docker load; done' }
+      steps { sh 'bash scripts/load_into_minikube.sh $TAG' }
     }
     stage('Deploy to test cluster') {
       steps { sh '. .ci/bin/activate && bash scripts/deploy.sh $TAG' }
