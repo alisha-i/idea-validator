@@ -137,8 +137,10 @@ risk score that ignored a Slack API dependency, a differentiation score although
 scorer's own `build_messages`, so training and serving prompts are byte-identical (CI test).
 **Training:** QLoRA (Unsloth, 4-bit) on Qwen2.5-1.5B-Instruct, r = 16, α = 16, lr 2e-4, 3 epochs, batch 2 × 4, loss on the
 assistant JSON only, on a free T4 GPU (Google Colab — Kaggle's GPU queue did not start that day; the same notebook
-runs on both): **10.4 minutes**, train loss 1.28 → 0.35, validation loss 0.733 → 0.641 → 0.639 over the 3 epochs
-(`eval/results/finetune/training_log.json`) — the third epoch barely helps, so more epochs would only overfit;
+runs on both): **8–10 minutes**, train loss 1.28 → 0.35, validation loss 0.733 → 0.641 → 0.639 over the 3 epochs
+(`eval/results/finetune/training_log.json`) — the third epoch barely helps, so more epochs would only overfit. I trained
+twice (the first runtime was recycled before the GGUF was saved): with seed 3407 both runs gave the same losses to three
+decimals and the same test metrics, so the result is reproducible;
 merged and quantised to GGUF q4_k_m, served by llama.cpp in its own container; weights in a GitHub Release, not in git.
 
 Comparison on the 66 hand-checked test examples (`eval/results/finetune/comparison.md`):
@@ -146,13 +148,13 @@ Comparison on the 66 hand-checked test examples (`eval/results/finetune/comparis
 | Backend | MAE ↓ | within 1 ↑ | valid JSON ↑ | real evidence ids ↑ | abstain agree ↑ | latency p50 | cost / score |
 |---|---|---|---|---|---|---|---|
 | Rubric baseline (code, no model) | 1.071 | 70 % | 100 % | 100 % | 96 % | 0 ms | $0 |
-| Base Qwen2.5-1.5B (no fine-tuning) | 1.987 | 40 % | 65 % | 58 % | 96 % | 2,989 ms | $0 (local) |
-| **Fine-tuned Qwen2.5-1.5B (QLoRA, ours)** | **0.825** | **86 %** | **100 %** | **100 %** | 96 % | **1,223 ms** | $0 (local) |
+| Base Qwen2.5-1.5B (no fine-tuning) | 1.987 | 40 % | 65 % | 58 % | 96 % | 2,836 ms | $0 (local) |
+| **Fine-tuned Qwen2.5-1.5B (QLoRA, ours)** | **0.825** | **86 %** | **100 %** | **100 %** | 96 % | **1,149 ms** | $0 (local) |
 | Hosted, OpenRouter free router (45 tried) | — | — | 4 % | 4 % | 93 % | 4,190 ms | free tier |
 | Teacher draft labels (Claude, hosted) | 0.056* | 100 % | 100 % | 100 % | 100 % | — | — |
 
 Fine-tuning did what the guide asks of it: the same 1.5B model went from 65 % valid JSON and 58 % real evidence ids to
-100 % / 100 %, its error halved below the rubric baseline (MAE 1.99 → 0.83) and it answers 2.4× faster because it stops
+100 % / 100 %, its error halved below the rubric baseline (MAE 1.99 → 0.83) and it answers 2.5× faster on the GPU because it stops
 writing prose. **Hosted row, honestly:** the free OpenRouter router sent most requests to reasoning models that spent the
 300-token budget on hidden reasoning and returned empty content (43 of 45), and the free daily quota ran out, so it has
 no MAE — this is exactly the failure the scorer's fallback chain is for. *The teacher row is a hosted model too, but its
