@@ -66,6 +66,7 @@ spec:
             - { name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH, value: /var/lib/grafana/dashboards/dashboard-agenticops.json }
             - { name: GF_ANALYTICS_REPORTING_ENABLED, value: "false" }
             - { name: GF_ANALYTICS_CHECK_FOR_UPDATES, value: "false" }
+            - { name: GF_PLUGINS_PREINSTALL_DISABLED, value: "true" }   # no internet egress here (NetworkPolicy): do not try to download plugins at boot
           readinessProbe: { httpGet: { path: /api/health, port: 3000 }, periodSeconds: 10 }
           livenessProbe: { httpGet: { path: /api/health, port: 3000 }, periodSeconds: 20, initialDelaySeconds: 20 }
           resources:

@@ -14,4 +14,5 @@ USER root
 RUN apk upgrade --no-cache && chown -R 101:101 /usr/share/nginx/html
 USER 101
 EXPOSE 8080
-ENTRYPOINT ["/docker-entrypoint-ui.sh"]
+# run through sh: works even when git lost the exec bit (Windows checkout)
+ENTRYPOINT ["/bin/sh", "/docker-entrypoint-ui.sh"]
