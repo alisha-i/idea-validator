@@ -1,0 +1,15 @@
+{
+  "backend": "hosted",
+  "label": "Hosted model (OpenRouter)",
+  "source": "https://openrouter.ai/api model=openrouter/free",
+  "complete": false,
+  "n": 45,
+  "mae": null,
+  "within_1": null,
+  "valid_json": 0.044,
+  "real_evidence_ids": 0.044,
+  "schema_valid": 0.044,
+  "abstain_agreement": 0.933,
+  "latency_ms_p50": 4190.0,
+  "cost_per_score_usd": 0.001001
+}

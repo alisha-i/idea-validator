@@ -14,6 +14,9 @@ me exactly what to run, and keep this log updated.
 |---|---|---|
 | Fine-tuning hand check | (guidance) | how to run `finetune.review` honestly: change the drafts I disagree with, not just press Enter |
 | Re-check option | `jobs/finetune/finetune/review.py` | `--ids` re-opens chosen examples so I can change a label I had already accepted |
+| Fine-tuning results | `jobs/finetune/colab_qlora.ipynb`, `docs/report/REPORT.md` §5 | Kaggle draft session crashed and the commit stayed queued, so the AI made the notebook also run on Colab; I ran it there (10.4 min on a T4) and ran the evaluation; the AI wrote the comparison text, including why the hosted row failed (free router returned empty content for 43/45) |
+| Jenkins timeout fix | `Jenkinsfile` | first build was aborted by the 45-min timeout: `pip install` of all dev tools (~100 MB) never finished on the slow Docker network -> install only what the verdict tests and the smoke test need, show progress, timeout 120 min. Build #1 kept as the failing-run screenshot |
+| Report update | `docs/report/REPORT.md` | filled author/repo, Product Hunt source, minikube change, label counts (5/66 and 4/30), Trivy story, rollback, requests/limits table from my `kubectl top` output; fine-tuning results and the evaluation re-run still open |
 | Jenkins for minikube | `Jenkinsfile`, `jenkins/Dockerfile`, `jenkins/docker-compose.jenkins.yml`, `scripts/build_images.sh`, `scripts/deploy.sh`, `scripts/jenkins_kubeconfig.ps1` | pipeline was written for kind + a local registry; now: Jenkins 2.580.2 LTS on minikube's Docker network, images tagged by SHA and loaded into the minikube node (`docker save | docker exec ... docker load`), `OVERLAY`/`WITH_MODELS` switches, smoke test through `kubectl port-forward`, kubeconfig as a Jenkins Secret-file credential |
 
 ### What I did / changed myself

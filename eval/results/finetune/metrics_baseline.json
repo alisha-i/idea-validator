@@ -1,0 +1,14 @@
+{
+  "backend": "baseline",
+  "label": "Rubric baseline (code, no model)",
+  "source": "rule-based M10 heuristic",
+  "n": 66,
+  "mae": 1.071,
+  "within_1": 0.698,
+  "valid_json": 1.0,
+  "real_evidence_ids": 1.0,
+  "schema_valid": 1.0,
+  "abstain_agreement": 0.955,
+  "latency_ms_p50": 0.0,
+  "cost_per_score_usd": 0.0
+}

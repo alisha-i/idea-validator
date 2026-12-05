@@ -1,0 +1,15 @@
+{
+  "backend": "base",
+  "label": "Base Qwen2.5-1.5B-Instruct (no fine-tuning)",
+  "source": "..\\..\\eval\\results\\finetune\\pred_base.jsonl",
+  "note": "latency measured on the Kaggle T4 GPU, not comparable with CPU serving",
+  "n": 66,
+  "mae": 1.987,
+  "within_1": 0.395,
+  "valid_json": 0.652,
+  "real_evidence_ids": 0.576,
+  "schema_valid": 0.591,
+  "abstain_agreement": 0.955,
+  "latency_ms_p50": 2988.6,
+  "cost_per_score_usd": 0.0
+}

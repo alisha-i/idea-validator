@@ -1,5 +1,20 @@
 # Project state
 
+## RESUME HERE - stopped 3:25 pm, Sat 5 Dec (continue tonight)
+Done today: 66 fine-tuning labels hand-checked (5 changed) · 30 evaluation labels confirmed (4 changed) · QLoRA run on
+Colab (10.4 min, MAE 0.825 vs base 1.987, 100 % valid JSON) + comparison table · confusion matrix vs confirmed labels
+(60 %, 6 false GO) · Jenkins in Docker + job `idea-validator` (build #1 ABORTED by the 45-min timeout = failing run) ·
+report filled except screenshots/figure · 20 screenshots in `ss/`.
+**Not yet committed (on disk):** light Jenkinsfile (120-min timeout, small pip install), `eval/results/finetune/*`,
+report + AI log updates -> branch `ci/jenkins-light-install` (commands in chat).
+**Next, in order:** 1) push that branch + merge, Jenkins Build Now -> green run screenshot. 2) GGUF: the Colab runtime was recycled, so the .gguf is gone (results files are safe in
+`eval/results/finetune/`). Take it from the Kaggle Version #2 output if it ran, otherwise re-run `colab_qlora.ipynb`
+(~25 min) and copy `gguf_gguf/` to Google Drive right away -> `models/scorer-q4_k_m.gguf` -> GitHub Release. 3) remaining screenshots (pods, challenge,
+ops.metrics, drift). 4) ruleset Active again + required checks. 5) report -> black-and-white PDF (<= 10 pages) +
+contribution table signed by Musfirah (24I-3096). 6) final PR approved by Musfirah.
+
+---
+
 ## Status at 2:20 am, Sat 5 Dec 2026 (submission ~6 Dec) - read this first
 **Done on 4-5 Dec:** third source (Product Hunt, 100 records -> snapshot GitHub 4,305 + HN 3,000 + PH 100) ·
 GitHub repo `alisha-i/idea-validator` (public, ~80 commits, ruleset: PR + 1 approval, no bypass) · 8 module PRs +
