@@ -6,7 +6,7 @@ pipeline {
     pollSCM('H/2 * * * *')   // a GitHub webhook cannot reach Jenkins on a laptop
     cron('H 2 * * *')        // nightly evaluation
   }
-  options { timestamps(); disableConcurrentBuilds(); timeout(time: 45, unit: 'MINUTES') }
+  options { timestamps(); disableConcurrentBuilds(); timeout(time: 120, unit: 'MINUTES') }
   environment {
     REGISTRY      = 'localhost:5001'                         // image name prefix used by the manifests
     MINIKUBE_NODE = 'idea-validator'                         // minikube node container (docker driver)
@@ -26,7 +26,8 @@ pipeline {
       steps {
         sh '''
           python3 -m venv .ci && . .ci/bin/activate
-          pip install -q -r requirements-dev.txt -r services/verdict/requirements.txt
+          # only what the verdict tests and the smoke test need (~5 MB): the laptop's Docker network is slow
+          pip install --prefer-binary -e libs/contracts fastapi==0.115.6 pydantic==2.10.4 pyyaml==6.0.2 prometheus-client==0.21.1 pytest==8.3.4 hypothesis==6.123.2 httpx==0.28.1
           cd services/verdict && python -m pytest -q
         '''
       }
