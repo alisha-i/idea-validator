@@ -10,6 +10,6 @@
   "real_evidence_ids": 0.576,
   "schema_valid": 0.591,
   "abstain_agreement": 0.955,
-  "latency_ms_p50": 2988.6,
+  "latency_ms_p50": 2835.5,
   "cost_per_score_usd": 0.0
 }
