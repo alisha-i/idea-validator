@@ -58,6 +58,7 @@ def main() -> None:
     ap.add_argument("--split", default="test", choices=["train", "val", "test"])
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--reviewer", default="me")
+    ap.add_argument("--ids", nargs="+", help="re-check these example ids even if already checked")
     args = ap.parse_args()
     examples = {e["example_id"]: e for e in read_jsonl(DATA / "examples.jsonl")}
     drafts = {d["example_id"]: d["draft"] for d in read_jsonl(DATA / "draft_labels.jsonl")}
@@ -65,7 +66,10 @@ def main() -> None:
     if args.summary:
         print(json.dumps(summary(list(checks.values())), indent=2))
         return
-    todo = [e for e in examples.values() if e["split"] == args.split and e["example_id"] not in checks]
+    if args.ids:
+        todo = [examples[i] for i in args.ids if i in examples]
+    else:
+        todo = [e for e in examples.values() if e["split"] == args.split and e["example_id"] not in checks]
     print(
         f"{len(todo)} examples to check in split '{args.split}'. "
         "Enter = accept, number = new score, a = abstain, s = skip, q = quit"
