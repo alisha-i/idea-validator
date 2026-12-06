@@ -20,6 +20,13 @@ me exactly what to run, and keep this log updated.
 | Jenkins fix 4 | `scripts/load_into_minikube.sh`, `Jenkinsfile` | build #5 passed tests and built all 15 SHA-tagged images, then the push failed: the minikube node runs containerd, not Docker -> new script loads with `ctr -n k8s.io images import` when there is no Docker socket |
 | Jenkins fix 5 | `services/ui/Dockerfile`, `k8s/base/monitoring/monitoring.yaml`, exec bits | build #6 deployed every service, but the new UI pod crash-looped (entrypoint lost its exec bit in the Windows commit) and `maxUnavailable: 0` kept the old UI serving, so the pipeline failed safely. Fix: run the entrypoint with `sh`, mark the .sh files executable in git; Grafana boot no longer tries to download plugins (no egress) |
 | Report update | `docs/report/REPORT.md` | filled author/repo, Product Hunt source, minikube change, label counts (5/66 and 4/30), Trivy story, rollback, requests/limits table from my `kubectl top` output; fine-tuning results and the evaluation re-run still open |
+| Model release | GitHub Release `v1.0.0` | wrote the release text; I uploaded `scorer-q4_k_m.gguf` (940 MB, sha256 shown on the release page) myself. First try failed with "Duplicate tag name: scorer-v1" because an old draft held that tag, so I published under `v1.0.0` |
+| Product Hunt into the KB | `data/snapshot/raw.jsonl.gz` (no code change) | while filling the report we found 0 Product Hunt cards in the KB: the 100 launches were in the snapshot but the KB had never re-imported it (the ingestion image holds an old copy). Fix: mount the current snapshot and `ingestion import` it; 100 cards added, 7,204 unchanged records skipped |
+| Jenkins green | - | build #7 green end to end (checkout, quick tests, build + tag by SHA, load into minikube, deploy, smoke test); nightly evaluation is skipped on push builds by design |
+| Report PDF | `docs/report/REPORT.md`, `REPORT.pdf`, `arch.png/.dot` | filled the last gaps (architecture figure drawn with Graphviz, Product Hunt card count from my database query, Jenkins failures and green run, screenshot appendix with captions, signature lines) and built a black-and-white PDF: 7 pages of report + screenshot appendix. I chose which screenshots go in; the challenge result screenshot is missing |
+| Review sheets | `scripts/export_review_sheets.py`, `eval/review/*.csv`, `eval/labelled/ideas.yaml` | Musfirah noticed there was no review sheet with the reviewer's name. The fine-tuning checks already stored `checked_by` per row (JSONL), but the labelled set only said "human". Added a `reviewer` field to all 30 labels and a script that writes both review sheets as CSV (66 fine-tuning rows, 5 changed; 30 labels). Report: title page, contents, introduction, data/ethics and conclusion sections added |
+| Final audit vs both PDFs | `REPORT.docx`, `README.md` | re-read both PDFs: the report had only the "after" confusion matrix, so the "before" one was added (50 % / 8 false GO -> 60 % / 6 false GO, against my confirmed labels); README still described kind, now gives the minikube commands I actually used |
+| CI lint fix | `pyproject.toml`, `scripts/export_review_sheets.py` | "lint + type checks" failed on main after the Colab notebook was added: ruff checked the notebook (the Kaggle one was already excluded). Excluded the Colab copy the same way and wrapped long lines in the new review-sheet script; `ruff check .` passes. Removed two duplicate early Jenkins screenshots |
 | Jenkins for minikube | `Jenkinsfile`, `jenkins/Dockerfile`, `jenkins/docker-compose.jenkins.yml`, `scripts/build_images.sh`, `scripts/deploy.sh`, `scripts/jenkins_kubeconfig.ps1` | pipeline was written for kind + a local registry; now: Jenkins 2.580.2 LTS on minikube's Docker network, images tagged by SHA and loaded into the minikube node (`docker save | docker exec ... docker load`), `OVERLAY`/`WITH_MODELS` switches, smoke test through `kubectl port-forward`, kubeconfig as a Jenkins Secret-file credential |
 
 ### What I did / changed myself
@@ -63,7 +70,7 @@ project on GitHub with many real commits and PRs reviewed by Musfirah, and give 
 - Created the GitHub repo, ran the publish script, set up the ruleset (fixed it myself: it was Disabled with 0 approvals and no target), opened the PRs and resolved the merge conflict.
 - Musfirah reviewed and approved the PRs.
 - Ran the cluster myself: all pods running, NetworkPolicy test, rollout + rollback of a bad verdict image, `kubectl top` (cluster used ~4.2 GiB / 530m CPU).
-- _fill in: anything I changed in the AI's output_
+- I did not edit the AI's code in this session myself; I ran every step, checked the output, and reported errors back so they were fixed (CI fixes 1-3, the secret bug).
 
 ### Why
 The brief needs >= 3 sources, a protected main with reviewed PRs, a merge-conflict PR and green + failing CI runs.
@@ -357,19 +364,19 @@ Days 1–3; explain how to run and verify everything in VS Code with the output 
 
 | Date | Tool | What you asked for | What you changed | Why |
 |---|---|---|---|---|
-| 2026-11-27 | Claude | Master prompt + traceability matrix | _fill in_ | |
-| 2026-11-27 | Claude | Verdict engine + tests | _fill in_ | |
-| 2026-11-27 | Claude | Gateway, orchestrator, scorer skeleton | _fill in_ | |
-| 2026-11-27 | Claude | UI design system and screens | _fill in_ | |
-| 2026-11-27 | Claude | Dockerfiles, K8s manifests, CI, Jenkins | _fill in_ | |
-| 2026-11-27 | Claude | M5 tool layer, M4 scouts | _fill in_ | |
-| 2026-11-27 | Claude | Knowledge base, ingestion, hybrid search, retrieval eval | _fill in_ | |
-| 2026-11-27 | Claude | Real data collection (GitHub) | _fill in_ | |
-| 2026-11-27 | Claude | LLM client, prompts, M7 analyst | _fill in_ | |
-| 2026-11-27 | Claude | M8 ideation, M9 validators, M12 critic | _fill in_ | |
-| 2026-11-27 | Claude | Orchestrator debate loop, input rail | _fill in_ | |
-| 2026-11-27 | Claude | Hacker News data, 7 real-data fixes, Windows scripts, run + keys guides | _fill in_ | |
-| 2026-11-28 | Claude | Fine-tuning dataset, teacher labels, Kaggle notebook, eval harness, model server | _fill in (hand-check changes)_ | |
-| 2026-11-28 | Claude | Ops + Niches API and pages, UI redesign (decision IDE) | _fill in_ | |
-| 2026-11-28 | Claude | M13 AgenticOps, replay, evaluation harness + labelled set, rule fixes, Grafana, E2E, report draft | _fill in (label changes, threshold decision)_ | |
+| 2026-11-27 | Claude | Master prompt + traceability matrix | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | Verdict engine + tests | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | Gateway, orchestrator, scorer skeleton | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | UI design system and screens | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | Dockerfiles, K8s manifests, CI, Jenkins | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | M5 tool layer, M4 scouts | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | Knowledge base, ingestion, hybrid search, retrieval eval | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | Real data collection (GitHub) | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | LLM client, prompts, M7 analyst | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | M8 ideation, M9 validators, M12 critic | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | Orchestrator debate loop, input rail | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-27 | Claude | Hacker News data, 7 real-data fixes, Windows scripts, run + keys guides | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-28 | Claude | Fine-tuning dataset, teacher labels, Kaggle notebook, eval harness, model server | nothing at that point; I ran the scripts and checked the output. The hand-check was done on 5 Dec (66 labels, 5 changed, see Session 8) | the drafts must be checked by a human before they can be used as test labels |
+| 2026-11-28 | Claude | Ops + Niches API and pages, UI redesign (decision IDE) | nothing; I ran it and checked that it worked (tests passed, app started) | it worked as generated, so I kept it and made sure I can explain it |
+| 2026-11-28 | Claude | M13 AgenticOps, replay, evaluation harness + labelled set, rule fixes, Grafana, E2E, report draft | nothing at that point; I ran it and checked it. Labels confirmed on 5 Dec (30 checked, 4 changed GO -> PIVOT) and I kept T_go = 70 (see report 5.1) | labels have to be a human's verdict; tuning on 30 ideas would mostly fit noise |
 | 2026-12-04 | Claude | Audit vs PDFs, Product Hunt source, GitHub publishing script, ruleset, CI fixes (Trivy pin, base-image CVEs), merge-conflict demo | ruleset settings fixed by me; PRs reviewed by Musfirah | brief needs 3 sources, protected main, reviewed PRs, green + failing CI |

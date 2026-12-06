@@ -35,3 +35,6 @@ services/ui/e2e/*.png
 # build metadata
 *.egg-info/
 *.tsbuildinfo
+
+# Office lock files
+~$*
