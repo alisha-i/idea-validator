@@ -1,0 +1,67 @@
+﻿example_id,idea,dimension,split,draft_score (teacher),human_score,changed,human_confidence,abstained,evidence_ids,reason,checked_by,checked_at
+i09:demand_pain,i09,demand_pain,test,2.0,2.0,no,0.55,False,card_0d9b1103d432#c0 card_90a426cde8eb#c0 card_9f15f8616ba5#c1,"Many habit trackers but no complaints, and only one platform",Alisha,2026-12-05T06:55:51+00:00
+i09:competition,i09,competition,test,1.0,1.0,no,0.8,False,card_0d9b1103d432#c0 card_90a426cde8eb#c0 card_9f15f8616ba5#c1,"habit-tracker, streak and beaverhabits already offer streaks",Alisha,2026-12-05T06:56:05+00:00
+i09:differentiation,i09,differentiation,test,1.0,1.0,no,0.7,False,card_0d9b1103d432#c0 card_90a426cde8eb#c0,A weekly email summary is a minor add-on to existing trackers,Alisha,2026-12-05T06:56:06+00:00
+i09:feasibility,i09,feasibility,test,2.0,2.0,no,0.7,False,card_0d9b1103d432#c0,About 67 h vs 48 h available (-28%); slightly over,Alisha,2026-12-05T06:56:07+00:00
+i09:risk,i09,risk,test,5.0,5.0,no,0.65,False,card_0d9b1103d432#c0,"No data, legal or platform concern",Alisha,2026-12-05T06:56:07+00:00
+i09:learning,i09,learning,test,2.0,2.0,no,0.55,False,card_0d9b1103d432#c0,A CRUD app with mostly familiar skills,Alisha,2026-12-05T06:56:08+00:00
+i21:demand_pain,i21,demand_pain,test,1.0,1.0,no,0.45,False,card_3f5b9d2624df#c0,Only hobby OS projects like 'My resume in an Operating system'; no user need shown,Alisha,2026-12-05T06:56:08+00:00
+i21:competition,i21,competition,test,1.0,1.0,no,0.6,False,card_3f5b9d2624df#c0 card_3bc7933c9dac#c1,Mature operating systems dominate; hobby kernels already exist,Alisha,2026-12-05T06:56:09+00:00
+i21:differentiation,i21,differentiation,test,1.0,1.0,no,0.5,False,card_3f5b9d2624df#c0,No gap identified that a new OS would fill,Alisha,2026-12-05T06:56:09+00:00
+i21:feasibility,i21,feasibility,test,0.0,0.0,no,0.85,False,card_3f5b9d2624df#c0,"A kernel with GUI, drivers and an app store needs thousands of hours, far beyond 48 h",Alisha,2026-12-05T06:56:10+00:00
+i21:risk,i21,risk,test,4.5,4.5,no,0.6,False,card_3f5b9d2624df#c0,No legal or privacy concern,Alisha,2026-12-05T06:56:10+00:00
+i21:learning,i21,learning,test,4.0,4.0,no,0.55,False,card_3f5b9d2624df#c0,"Deep systems learning, but unlikely to reach a demo",Alisha,2026-12-05T06:56:12+00:00
+i25:demand_pain,i25,demand_pain,test,0.0,0.0,no,0.0,True,,No evidence in the knowledge base about antique tractor collectors; abstaining,Alisha,2026-12-05T06:56:13+00:00
+i25:competition,i25,competition,test,0.0,0.0,no,0.0,True,,No tractor marketplaces in the evidence to judge competition; abstaining,Alisha,2026-12-05T06:56:13+00:00
+i25:differentiation,i25,differentiation,test,0.0,0.0,no,0.0,True,,No related products or complaints to compare against; abstaining,Alisha,2026-12-05T06:56:14+00:00
+i25:feasibility,i25,feasibility,test,0.5,0.5,no,0.7,False,card_5561e7150d3a#c1,A two-sided marketplace needs about 159 h vs 48 h available (-70%),Alisha,2026-12-05T06:56:15+00:00
+i25:risk,i25,risk,test,3.0,3.0,no,0.5,False,card_1bd31969ad57#c0,Payments between private sellers need fraud and payment handling,Alisha,2026-12-05T06:56:15+00:00
+i25:learning,i25,learning,test,2.5,2.5,no,0.5,False,card_5561e7150d3a#c1,"Standard marketplace CRUD, modest learning",Alisha,2026-12-05T06:56:16+00:00
+i28:demand_pain,i28,demand_pain,test,2.0,2.0,no,0.5,False,card_254f506e7d77#c1 card_61b18cc2cae2#c1 card_408cf9ab100f#c1,"Many pomodoro timers but no complaints, and only one platform",Alisha,2026-12-05T06:56:16+00:00
+i28:competition,i28,competition,test,1.0,1.0,no,0.8,False,card_254f506e7d77#c1 card_b0e4cb139d91#c1 card_ce3e024a18f9#c1 card_61b18cc2cae2#c1 card_408cf9ab100f#c1,"Kairo, goodtime, presto, focus and TomoBar already offer pomodoro timers",Alisha,2026-12-05T06:56:17+00:00
+i28:differentiation,i28,differentiation,test,2.5,2.5,no,0.5,False,card_254f506e7d77#c1 card_61b18cc2cae2#c1,A shared focus room with friends is a small social twist on existing timers,Alisha,2026-12-05T06:56:17+00:00
+i28:feasibility,i28,feasibility,test,4.0,4.0,no,0.7,False,card_254f506e7d77#c1,About 70 h vs 96 h available (+37% margin),Alisha,2026-12-05T06:56:18+00:00
+i28:risk,i28,risk,test,5.0,5.0,no,0.65,False,card_254f506e7d77#c1,"No data, legal or platform concern",Alisha,2026-12-05T06:56:18+00:00
+i28:learning,i28,learning,test,3.0,3.0,no,0.55,False,card_254f506e7d77#c1,Realtime presence for the shared room is one new skill,Alisha,2026-12-05T06:56:19+00:00
+i30:demand_pain,i30,demand_pain,test,2.5,2.5,no,0.45,False,card_403476bf43c4#c0 card_1076c69550b4#c8,Ask HN on internal code search setups and Sourcebot feedback show interest,Alisha,2026-12-05T06:56:19+00:00
+i30:competition,i30,competition,test,2.0,2.0,no,0.55,False,card_1076c69550b4#c8 card_fc0705a60c19#c1,"Sourcebot and trusty-tools already offer code search, including hybrid search",Alisha,2026-12-05T06:56:20+00:00
+i30:differentiation,i30,differentiation,test,2.5,2.5,no,0.45,False,card_fc0705a60c19#c1,Embedding search over monorepos overlaps trusty-tools' hybrid code search,Alisha,2026-12-05T06:56:20+00:00
+i30:feasibility,i30,feasibility,test,5.0,5.0,no,0.75,False,card_1076c69550b4#c8,"About 68 h vs 300 h available, GPU available for embeddings",Alisha,2026-12-05T06:56:20+00:00
+i30:risk,i30,risk,test,4.5,4.5,no,0.6,False,card_1076c69550b4#c8,Runs on the team's own code; no concern,Alisha,2026-12-05T06:56:21+00:00
+i30:learning,i30,learning,test,4.0,4.0,no,0.6,False,card_fc0705a60c19#c1,"Embeddings, chunking and code indexing are two new skills",Alisha,2026-12-05T06:56:21+00:00
+i31:demand_pain,i31,demand_pain,test,2.5,2.5,no,0.5,False,card_997a0966dd09#c0 card_7902a0c0d2a2#c2,"Password manager projects exist, but no family-sharing complaints and one platform",Alisha,2026-12-05T06:56:22+00:00
+i31:competition,i31,competition,test,1.0,1.0,no,0.75,False,card_7902a0c0d2a2#c2 card_997a0966dd09#c0 card_f0f83912f61e#c0,"TeamPass, Clipperz and big vendors like Kaspersky already offer vaults",Alisha,2026-12-05T06:56:22+00:00
+i31:differentiation,i31,differentiation,test,2.0,2.0,no,0.5,False,card_7902a0c0d2a2#c2,Family emergency access is offered by major password managers,Alisha,2026-12-05T06:56:23+00:00
+i31:feasibility,i31,feasibility,test,4.0,4.0,no,0.6,False,card_7902a0c0d2a2#c2,"About 69 h estimated vs 1050 h, but secure crypto needs more effort than estimated",Alisha,2026-12-05T06:56:23+00:00
+i31:risk,i31,risk,test,2.0,2.0,no,0.7,False,card_997a0966dd09#c0,Storing families' credentials is high-stakes; a breach is severe,Alisha,2026-12-05T06:56:24+00:00
+i31:learning,i31,learning,test,3.5,3.5,no,0.55,False,card_997a0966dd09#c0,Applied cryptography and secure sharing are new skills,Alisha,2026-12-05T06:56:24+00:00
+i39:demand_pain,i39,demand_pain,test,1.0,1.0,no,0.4,False,card_f06389fd5173#c0,Only a robotics competition repo; no evidence campuses need delivery robots,Alisha,2026-12-05T06:56:25+00:00
+i39:competition,i39,competition,test,3.0,3.0,no,0.3,False,card_f06389fd5173#c0,No campus delivery robot product in the evidence,Alisha,2026-12-05T06:56:25+00:00
+i39:differentiation,i39,differentiation,test,2.0,2.0,no,0.3,False,card_f06389fd5173#c0,Cannot show a gap without related products or complaints,Alisha,2026-12-05T06:56:28+00:00
+i39:feasibility,i39,feasibility,test,0.0,0.0,no,0.85,False,card_f06389fd5173#c0,"Autonomous robots need hardware, a lab and years of work, far beyond a student team",Alisha,2026-12-05T06:56:30+00:00
+i39:risk,i39,risk,test,1.0,1.0,no,0.75,False,card_f06389fd5173#c0,Robots on public paths raise physical safety and permit issues,Alisha,2026-12-05T06:56:31+00:00
+i39:learning,i39,learning,test,4.0,4.0,no,0.5,False,card_f06389fd5173#c0,Robotics and autonomy are valuable but unreachable in scope,Alisha,2026-12-05T06:56:31+00:00
+i47:demand_pain,i47,demand_pain,test,3.5,3.5,no,0.6,False,card_8be7202ff727#c1 card_5378e06c410f#c2 card_1975b020f294#c1,Ask HN asks for expense-approval tools; posts describe manual receipt entry pain,Alisha,2026-12-05T06:56:32+00:00
+i47:competition,i47,competition,test,2.0,2.0,no,0.6,False,card_1975b020f294#c1 card_6e71792b8af0#c1 card_aa14c4aed9eb#c0,"AIReceiptParser, TaxHacker and Expense-Explorer handle receipts; approval flows are common in paid tools",Alisha,2026-12-05T06:56:33+00:00
+i47:differentiation,i47,differentiation,test,3.0,2.5,yes,0.5,False,card_8be7202ff727#c1 card_6e71792b8af0#c1,TaxHacker already handles receipts,Alisha,2026-12-05T07:03:58+00:00
+i47:feasibility,i47,feasibility,test,4.5,4.5,no,0.65,False,card_1975b020f294#c1,About 69 h estimated vs 1050 h; OCR and exports add effort but fit easily,Alisha,2026-12-05T06:56:34+00:00
+i47:risk,i47,risk,test,3.0,3.0,no,0.55,False,card_6e71792b8af0#c1,Company financial data and receipts need careful storage,Alisha,2026-12-05T06:56:35+00:00
+i47:learning,i47,learning,test,3.0,3.0,no,0.5,False,card_1975b020f294#c1,OCR and workflow engines are one new skill for this team,Alisha,2026-12-05T06:56:36+00:00
+i49:demand_pain,i49,demand_pain,test,3.0,2.5,yes,0.55,False,card_84cc6c7a8f0f#c2 card_cd6123bc0886#c1,"no complaints, only mild spreadsheet pain",Alisha,2026-12-05T07:03:25+00:00
+i49:competition,i49,competition,test,1.0,1.0,no,0.8,False,card_27d9b9db6520#c0 card_47e7522c88fe#c1 card_3a1e34299f1e#c1 card_072ffb846fb6#c0,"personal-finance-tracker, wilson and budget-board already import CSV and chart spending",Alisha,2026-12-05T06:56:37+00:00
+i49:differentiation,i49,differentiation,test,1.0,1.0,no,0.7,False,card_27d9b9db6520#c0,personal-finance-tracker already does CSV import with budgets and forecasts,Alisha,2026-12-05T06:56:38+00:00
+i49:feasibility,i49,feasibility,test,1.0,1.0,no,0.7,False,card_27d9b9db6520#c0,About 70 h vs 48 h available (-31%),Alisha,2026-12-05T06:56:39+00:00
+i49:risk,i49,risk,test,3.5,3.5,no,0.55,False,card_27d9b9db6520#c0,"Personal financial data stays local, which keeps risk manageable",Alisha,2026-12-05T06:56:39+00:00
+i49:learning,i49,learning,test,2.0,2.0,no,0.5,False,card_27d9b9db6520#c0,Charts and CSV parsing with familiar Python,Alisha,2026-12-05T06:56:40+00:00
+i51:demand_pain,i51,demand_pain,test,3.0,2.0,yes,0.5,False,card_77dfb87020f6#c2 card_3edfbafb162a#c1 card_57cb9591da63#c0,"one platform, no complaints",Alisha,2026-12-05T07:03:06+00:00
+i51:competition,i51,competition,test,1.5,1.5,no,0.7,False,card_77dfb87020f6#c2 card_3edfbafb162a#c1 card_da76606362fa#c1,"ai-tutor, ai-study-planner and PrepEdge-AI already offer AI tutoring",Alisha,2026-12-05T06:56:41+00:00
+i51:differentiation,i51,differentiation,test,3.0,3.0,no,0.5,False,card_77dfb87020f6#c2,Hint-only guidance that withholds solutions is a noticeable improvement for courses,Alisha,2026-12-05T06:56:42+00:00
+i51:feasibility,i51,feasibility,test,5.0,5.0,no,0.75,False,card_77dfb87020f6#c2,"About 130 h vs 1050 h available, LLM skills in place",Alisha,2026-12-05T06:56:42+00:00
+i51:risk,i51,risk,test,3.5,3.5,no,0.55,False,card_77dfb87020f6#c2,Student data in courses and academic-integrity concerns need care,Alisha,2026-12-05T06:56:43+00:00
+i51:learning,i51,learning,test,3.0,3.0,no,0.5,False,card_77dfb87020f6#c2,Pedagogical prompting is one new skill for an LLM-savvy team,Alisha,2026-12-05T06:56:43+00:00
+i54:demand_pain,i54,demand_pain,test,3.0,2.0,yes,0.55,False,card_fb9049c7a957#c1 card_b1fb344a1eb2#c1 card_044ea0d8f32f#c0,"no complaints in evidence, only products",Alisha,2026-12-05T07:02:30+00:00
+i54:competition,i54,competition,test,0.5,0.5,no,0.85,False,card_fb9049c7a957#c1 card_91a9eea53fa5#c2 card_b1fb344a1eb2#c1 card_044ea0d8f32f#c0,"tianji, Checkmate, peekaping and Upronix give uptime monitoring and status pages away free",Alisha,2026-12-05T06:56:45+00:00
+i54:differentiation,i54,differentiation,test,1.0,1.0,no,0.7,False,card_b1fb344a1eb2#c1 card_044ea0d8f32f#c0,Slack alerts and status pages are standard in Uptime Kuma alternatives,Alisha,2026-12-05T06:56:45+00:00
+i54:feasibility,i54,feasibility,test,5.0,5.0,no,0.75,False,card_fb9049c7a957#c1,About 67 h vs 300 h available,Alisha,2026-12-05T06:56:46+00:00
+i54:risk,i54,risk,test,5.0,4.5,yes,0.65,False,card_fb9049c7a957#c1,depends on Slack API,Alisha,2026-12-05T07:03:43+00:00
+i54:learning,i54,learning,test,3.0,3.0,no,0.55,False,card_fb9049c7a957#c1,Schedulers and alerting are one new skill,Alisha,2026-12-05T06:56:47+00:00

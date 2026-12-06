@@ -7,7 +7,7 @@
 Built end to end for **CS4032 Software Construction and Development** (FAST-NUCES): web app, multi-agent backend, RAG knowledge base, fine-tuned scoring model, AgenticOps, and a CI/CD pipeline that ships everything to Kubernetes.
 
 [![pr-checks](https://github.com/<your-github-username>/idea-validator/actions/workflows/pr-checks.yml/badge.svg)](https://github.com/<your-github-username>/idea-validator/actions/workflows/pr-checks.yml)
-![Python](https://img.shields.io/badge/Python-3.12-1C2430) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-1C2430) ![React](https://img.shields.io/badge/React-19-1C2430) ![Kubernetes](https://img.shields.io/badge/Kubernetes-kind%20%2B%20Calico-1C2430) ![Tests](https://img.shields.io/badge/tests-290%2B%20passing-1F8A5B)
+![Python](https://img.shields.io/badge/Python-3.12-1C2430) ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-1C2430) ![React](https://img.shields.io/badge/React-19-1C2430) ![Kubernetes](https://img.shields.io/badge/Kubernetes-minikube%20%2B%20Calico-1C2430) ![Tests](https://img.shields.io/badge/tests-290%2B%20passing-1F8A5B)
 
 <img src="docs/screenshots/ui/04-verdict-card.png" alt="Verdict card in the decision-IDE interface: GO with score, confidence, stability, four gates and six evidence-backed checks" width="860" />
 
@@ -97,7 +97,7 @@ The worked example from the brief (70.5 → GO, 69.87 under a weight change → 
 | Agents | Explicit, unit-tested state machines; recorded-response behaviour tests |
 | Scoring model | QLoRA fine-tune of a 1–3B model, served with llama.cpp; hosted-model fallback; rubric baseline |
 | Quality | pytest + Hypothesis, Vitest + Testing Library, ruff, mypy, kubeconform, Trivy, gitleaks |
-| Platform | Docker (one image per module, non-root, SHA tags), GitHub Actions, Jenkins, Kubernetes (kind + Calico), Kustomize, HPA |
+| Platform | Docker (one image per module, non-root, SHA tags), GitHub Actions, Jenkins, Kubernetes (minikube + Calico), Kustomize, HPA |
 | Ops | M13 trace store + replay, prompt/rubric registry, evaluation harness (K8s Job, nightly Jenkins gate), drift reports (CronJob), Prometheus + Grafana dashboard |
 | UI look | "Decision IDE": JetBrains Mono + IBM Plex Sans, editor tabs, status bar, Ctrl/⌘+K, terminal live log, motion (reduced-motion aware) |
 
@@ -126,6 +126,21 @@ python scripts/collect_snapshot.py --sources producthunt --limit 800    # fresh 
 Keys (LLM, Product Hunt, Reddit) and the GitHub/PR workflow: [`docs/SETUP_KEYS_AND_GITHUB.md`](docs/SETUP_KEYS_AND_GITHUB.md).
 
 ## Deploy on Kubernetes
+
+The cluster used for this project is **minikube with Calico** (Windows, PowerShell):
+
+```powershell
+.\scripts\k8s.ps1 up          # minikube profile idea-validator (docker driver, Calico CNI, metrics-server)
+.\scripts\k8s.ps1 secret      # app Secret from .env (never committed)
+.\scripts\k8s.ps1 images      # compose images tagged with the commit SHA, loaded into the minikube node
+.\scripts\k8s.ps1 deploy      # k8s/overlays/minikube: migrations Job, KB snapshot Job, rolling update
+.\scripts\k8s.ps1 pods        # all pods running
+.\scripts\k8s.ps1 netpol      # proves only M5 (app=tools) can reach the internet
+.\scripts\k8s.ps1 rollback    # releases a bad verdict image, shows the stuck rollout, then kubectl rollout undo
+.\scripts\k8s.ps1 top         # kubectl top, used to set requests and limits
+```
+
+Alternative on Linux/macOS with kind (same manifests, `k8s/overlays/local`):
 
 ```bash
 ./scripts/cluster_up.sh                    # kind + Calico + local registry + ingress-nginx + metrics-server + secrets
@@ -185,7 +200,7 @@ libs/       contracts (shared Pydantic schemas) · common (tracing, events, budg
 jobs/       ingestion · finetune · evaluation
 rubrics/    versioned rubric per dimension (anchors 0–5 with examples)
 config/     verdict rules → generated ConfigMap
-k8s/        Kustomize base + local overlay, kind config
+k8s/        Kustomize base + local (kind) and minikube overlays
 eval/       retrieval queries, labelled ideas, results
 docs/       decisions (DDRs), AI-usage log, requirements traceability, report, viva notes
 ```
